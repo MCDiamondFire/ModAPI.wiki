@@ -3,23 +3,28 @@
 
 ## Table of Contents
 
-- [plugin_messages.proto](#plugin_messages-proto)
+- [mod_api.proto](#mod_api-proto)
     - [PlayerCurrency](#-PlayerCurrency)
     - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
     - [PlayerMode](#-PlayerMode)
+    - [PlayerPermissions](#-PlayerPermissions)
+    - [PlotInfo](#-PlotInfo)
+    - [PlotInfo.PlotPlayer](#-PlotInfo-PlotPlayer)
+    - [ServerBooster](#-ServerBooster)
+    - [ServerBooster.ActiveBooster](#-ServerBooster-ActiveBooster)
     - [ServerInfo](#-ServerInfo)
   
-    - [PlayerMode.Mode](#-PlayerMode-Mode)
+    - [Mode](#-Mode)
     - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
   
 - [Scalar Value Types](#scalar-value-types)
 
 
 
-<a name="plugin_messages-proto"></a>
+<a name="mod_api-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## plugin_messages.proto
+## mod_api.proto
 
 
 
@@ -61,12 +66,115 @@ Represents an unclaimed ticket bundle.
 <a name="-PlayerMode"></a>
 
 ### PlayerMode
+Sent when the player switches modes.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| mode | [Mode](#Mode) |  | The mode the player is in. |
+
+
+
+
+
+
+<a name="-PlayerPermissions"></a>
+
+### PlayerPermissions
+Sent when the player joins the server, admins will have all permissions set to their highest level.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
+| support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
+| mod | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
+| admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
+
+
+
+
+
+
+<a name="-PlotInfo"></a>
+
+### PlotInfo
+Sent when the player joins a plot.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [int32](#int32) |  | The identifier of the plot. |
+| name | [string](#string) |  | The name of the plot as a serialized component in JSON format. |
+| owner_name | [string](#string) |  | The name of the owner of the plot. |
+| owner_uuid | [string](#string) |  | The UUID of the owner of the plot (36 characters including dashes). |
+| plot_size | [int32](#int32) |  | The size of the plot (1 = Basic, 2 = Large, 3 = Massive, 4 = Mega). |
+| plot_min_x | [int32](#int32) |  | The minimum X coordinate of the plot. |
+| plot_min_z | [int32](#int32) |  | The minimum Z coordinate of the plot. |
+| spawn_pos_x | [int32](#int32) |  | The spawn X coordinate of the plot. |
+| spawn_pos_y | [int32](#int32) |  | The spawn Y coordinate of the plot. |
+| spawn_pos_z | [int32](#int32) |  | The spawn Z coordinate of the plot. |
+| is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
+| is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
+| is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
+| tags | [string](#string) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
+| handle | [string](#string) |  | The handle of the plot, or empty if none is set. |
+| players | [PlotInfo.PlotPlayer](#PlotInfo-PlotPlayer) | repeated | The players currently on the plot. |
+
+
+
+
+
+
+<a name="-PlotInfo-PlotPlayer"></a>
+
+### PlotInfo.PlotPlayer
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| user_name | [string](#string) |  | The name of the player. |
+| user_uuid | [string](#string) |  | The UUID of the player (36 characters including dashes). |
+| is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
+| is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
+| is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
+| mode | [Mode](#Mode) |  | The mode the player is in. |
+
+
+
+
+
+
+<a name="-ServerBooster"></a>
+
+### ServerBooster
 Sent when the player joins the server.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [PlayerMode.Mode](#PlayerMode-Mode) |  | The mode the player is in. |
+| is_active | [bool](#bool) |  | Whether a booster is currently active. |
+| active_booster | [ServerBooster.ActiveBooster](#ServerBooster-ActiveBooster) | optional | The active booster, if any. |
+
+
+
+
+
+
+<a name="-ServerBooster-ActiveBooster"></a>
+
+### ServerBooster.ActiveBooster
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| tipped | [bool](#bool) |  | Whether the booster was tipped by the player. |
+| multiplier | [int32](#int32) |  | The multiplier of the booster (e.g. 2 for 2x). |
+| time_remaining | [int64](#int64) |  | The time remaining of the booster in milliseconds. |
+| user_name | [string](#string) |  | The name of the player who activated the booster. |
+| user_uuid | [string](#string) |  | The UUID of the player who activated the booster (36 characters including dashes). |
 
 
 
@@ -93,10 +201,10 @@ Sent when the player joins the server.
  
 
 
-<a name="-PlayerMode-Mode"></a>
+<a name="-Mode"></a>
 
-### PlayerMode.Mode
-
+### Mode
+Represents a player&#39;s mode.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |

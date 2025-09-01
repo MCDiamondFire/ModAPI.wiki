@@ -226,7 +226,7 @@ I hope this only releases after the refactor.
 <a name="-PlotInfo-PlotTag"></a>
 
 ### PlotInfo.PlotTag
-
+Represents a tag, also known as a category, a plot can have.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |

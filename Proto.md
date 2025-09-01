@@ -129,7 +129,7 @@ Sent when the player joins a plot.
 <a name="-PlotInfo-PlotPlayer"></a>
 
 ### PlotInfo.PlotPlayer
-
+Represents a player in a plot.
 
 
 | Field | Type | Label | Description |
@@ -165,7 +165,7 @@ Sent when the player joins the server.
 <a name="-ServerBooster-ActiveBooster"></a>
 
 ### ServerBooster.ActiveBooster
-
+Represents an active booster.
 
 
 | Field | Type | Label | Description |

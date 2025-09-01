@@ -6,15 +6,16 @@
 - [mod_api.proto](#mod_api-proto)
     - [PlayerCurrency](#-PlayerCurrency)
     - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
-    - [PlayerMode](#-PlayerMode)
     - [PlayerPermissions](#-PlayerPermissions)
+    - [PlayerSwitchMode](#-PlayerSwitchMode)
     - [PlotInfo](#-PlotInfo)
     - [PlotInfo.PlotPlayer](#-PlotInfo-PlotPlayer)
     - [ServerBooster](#-ServerBooster)
     - [ServerBooster.ActiveBooster](#-ServerBooster-ActiveBooster)
     - [ServerInfo](#-ServerInfo)
   
-    - [Mode](#-Mode)
+    - [PlayerMode](#-PlayerMode)
+    - [PlotInfo.PlotTag](#-PlotInfo-PlotTag)
     - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
   
 - [Scalar Value Types](#scalar-value-types)
@@ -63,21 +64,6 @@ Represents an unclaimed ticket bundle.
 
 
 
-<a name="-PlayerMode"></a>
-
-### PlayerMode
-Sent when the player switches modes.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| mode | [Mode](#Mode) |  | The mode the player is in. |
-
-
-
-
-
-
 <a name="-PlayerPermissions"></a>
 
 ### PlayerPermissions
@@ -87,9 +73,26 @@ Sent when the player joins the server, admins will have all permissions set to t
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
+| vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
+| sponsor | [int32](#int32) |  | The sponsor rank level of the player. (Tier 1, Tier 2, Tier 3) |
 | support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
-| mod | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
+| moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
 | admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
+
+
+
+
+
+
+<a name="-PlayerSwitchMode"></a>
+
+### PlayerSwitchMode
+Sent when the player switches modes.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| mode | [PlayerMode](#PlayerMode) |  | The mode the player is in. |
 
 
 
@@ -111,13 +114,13 @@ Sent when the player joins a plot.
 | plot_size | [int32](#int32) |  | The size of the plot (1 = Basic, 2 = Large, 3 = Massive, 4 = Mega). |
 | plot_min_x | [int32](#int32) |  | The minimum X coordinate of the plot. |
 | plot_min_z | [int32](#int32) |  | The minimum Z coordinate of the plot. |
-| spawn_pos_x | [int32](#int32) |  | The spawn X coordinate of the plot. |
-| spawn_pos_y | [int32](#int32) |  | The spawn Y coordinate of the plot. |
-| spawn_pos_z | [int32](#int32) |  | The spawn Z coordinate of the plot. |
+| spawn_pos_x | [double](#double) |  | The spawn X coordinate of the plot. |
+| spawn_pos_y | [double](#double) |  | The spawn Y coordinate of the plot. |
+| spawn_pos_z | [double](#double) |  | The spawn Z coordinate of the plot. |
 | is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
-| is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
-| is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
-| tags | [string](#string) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
+| is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot, is an administrator, or is the support member in a session. |
+| is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot, is an administrator, or is the support member in a session. |
+| tags | [PlotInfo.PlotTag](#PlotInfo-PlotTag) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
 | handle | [string](#string) |  | The handle of the plot, or empty if none is set. |
 | players | [PlotInfo.PlotPlayer](#PlotInfo-PlotPlayer) | repeated | The players currently on the plot. |
 
@@ -139,7 +142,7 @@ Represents a player in a plot.
 | is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
-| mode | [Mode](#Mode) |  | The mode the player is in. |
+| mode | [PlayerMode](#PlayerMode) |  | The mode the player is in. |
 
 
 
@@ -189,7 +192,7 @@ Sent when the player joins the server.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| protocol_version | [string](#string) |  | The version of the protocol in semver format. |
+| protocol_version | [string](#string) |  | The version of the protocol in semver format, major versions are not guaranteed to be compatible. |
 | bungee_name | [string](#string) |  | The identifier of the server. |
 | patch_version | [string](#string) |  | The patch version of the server. |
 | server_type | [ServerInfo.DFServerType](#ServerInfo-DFServerType) |  | The type of the server. |
@@ -201,20 +204,45 @@ Sent when the player joins the server.
  
 
 
-<a name="-Mode"></a>
+<a name="-PlayerMode"></a>
 
-### Mode
+### PlayerMode
 Represents a player&#39;s mode.
+Warning: IDs for vanish, idle, and verify will change in an upcoming refactor, the IDs here post-refactor.
+I hope this only releases after the refactor.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
 | PLAY | 0 | Play mode. |
 | BUILD | 1 | Build mode. |
-| CODE | 2 | Dev (code) mode. |
-| STALK | 3 | Code spectate (stalk) mode. |
-| VANISH | 4 | Mod vanish mode. |
-| SPAWN | 5 | Spawn (idle) mode. |
-| VERIFY | 6 | Account check (verify) mode. |
+| DEV | 2 | Dev (code) mode. |
+| CODE_STALK | 3 | Code spectate (stalk) mode. |
+| VERIFY | 4 | Account check (verify) mode. |
+| VANISH | 5 | Mod vanish mode. |
+| IDLE | 6 | Spawn (idle) mode. |
+
+
+
+<a name="-PlotInfo-PlotTag"></a>
+
+### PlotInfo.PlotTag
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ARCADE | 0 | One or multiple fast and fun minigames! |
+| VERSUS | 1 | Compete with other players! |
+| COMBAT | 2 | Fight your enemies! |
+| PARKOUR | 3 | Prove your platforming skills! |
+| ADVENTURE | 4 | Games with many places to explore! |
+| ROLEPLAY | 5 | Become part of an immersive setting or story! |
+| STRATEGY | 6 | Plan your next moves to be victorious! |
+| PUZZLE | 7 | Put your mind to the test! |
+| TRIVIA | 8 | Try to guess the correct answers! |
+| RESOURCES | 9 | Games where you collect resources to advance! |
+| ELIMINATION | 10 | Be the last one standing! |
+| CREATION | 11 | Games in which you can express your creativity! |
+| MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
 
 
 

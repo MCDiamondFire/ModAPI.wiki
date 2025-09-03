@@ -74,7 +74,8 @@ Sent when the player joins the server, admins will have all permissions set to t
 | ----- | ---- | ----- | ----------- |
 | donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
 | vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
-| sponsor | [int32](#int32) |  | The sponsor rank level of the player. (Tier 1, Tier 2, Tier 3) |
+| qa | [int32](#int32) |  | The QA rank level of the player. (QA) |
+| youtuber | [int32](#int32) |  | The YouTube rank level of the player. (YouTube) |
 | support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
 | moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
 | admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |

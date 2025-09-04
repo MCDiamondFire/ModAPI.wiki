@@ -10,9 +10,9 @@
     - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
   
 - [clientbound_plot.proto](#clientbound_plot-proto)
+    - [S2CCodeTemplate](#-S2CCodeTemplate)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
-    - [S2CTemplate](#-S2CTemplate)
   
     - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
   
@@ -132,6 +132,21 @@ Sent when the player switches modes.
 
 
 
+<a name="-S2CCodeTemplate"></a>
+
+### S2CCodeTemplate
+Send as a response to a C2SGetTemplate message.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| json | [string](#string) |  | The template as a JSON string. |
+
+
+
+
+
+
 <a name="-S2CPlotInfo"></a>
 
 ### S2CPlotInfo
@@ -176,21 +191,6 @@ Represents a player in a plot.
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
 | mode | [PlayerMode](#PlayerMode) |  | The mode the player is in. |
-
-
-
-
-
-
-<a name="-S2CTemplate"></a>
-
-### S2CTemplate
-Send as a response to a C2SGetTemplate message.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| json | [string](#string) |  | The template as a JSON string. |
 
 
 

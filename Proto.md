@@ -185,12 +185,12 @@ Represents a player in a plot.
 <a name="-S2CTemplate"></a>
 
 ### S2CTemplate
-
+Send as a response to a C2SGetTemplate message.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| json | [string](#string) |  |  |
+| json | [string](#string) |  | The template as a JSON string. |
 
 
 
@@ -330,11 +330,11 @@ Represents a location.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| x | [double](#double) |  |  |
-| y | [double](#double) |  |  |
-| z | [double](#double) |  |  |
-| pitch | [float](#float) |  |  |
-| yaw | [float](#float) |  |  |
+| x | [double](#double) |  | The X coordinate. |
+| y | [double](#double) |  | The Y coordinate. |
+| z | [double](#double) |  | The Z coordinate. |
+| pitch | [float](#float) |  | The pitch. |
+| yaw | [float](#float) |  | The yaw. |
 
 
 
@@ -385,7 +385,7 @@ the player must be building or coding, and the location will be clamped to the p
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  |  |
+| location | [Location](#Location) |  | The location to teleport to. |
 
 
 
@@ -417,7 +417,7 @@ a S2CTemplate packet will be sent as a response.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  |  |
+| location | [Location](#Location) |  | The location of the code block to get the template of. |
 
 
 

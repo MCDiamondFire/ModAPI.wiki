@@ -3,35 +3,51 @@
 
 ## Table of Contents
 
-- [mod_api.proto](#mod_api-proto)
-    - [PlayerCurrency](#-PlayerCurrency)
-    - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
-    - [PlayerPermissions](#-PlayerPermissions)
-    - [PlayerSwitchMode](#-PlayerSwitchMode)
-    - [PlotInfo](#-PlotInfo)
-    - [PlotInfo.PlotPlayer](#-PlotInfo-PlotPlayer)
-    - [ServerBooster](#-ServerBooster)
-    - [ServerBooster.ActiveBooster](#-ServerBooster-ActiveBooster)
-    - [ServerInfo](#-ServerInfo)
+- [clientbound_player.proto](#clientbound_player-proto)
+    - [S2CPlayerCurrency](#-S2CPlayerCurrency)
+    - [S2CPlayerCurrency.TicketBundle](#-S2CPlayerCurrency-TicketBundle)
+    - [S2CPlayerPermissions](#-S2CPlayerPermissions)
+    - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
+  
+- [clientbound_plot.proto](#clientbound_plot-proto)
+    - [S2CPlotInfo](#-S2CPlotInfo)
+    - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
+    - [S2CTemplate](#-S2CTemplate)
+  
+    - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
+  
+- [clientbound_server.proto](#clientbound_server-proto)
+    - [S2CServerBooster](#-S2CServerBooster)
+    - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
+    - [S2CServerInfo](#-S2CServerInfo)
+  
+    - [S2CServerInfo.DFServerType](#-S2CServerInfo-DFServerType)
+  
+- [data_type.proto](#data_type-proto)
+    - [Location](#-Location)
   
     - [PlayerMode](#-PlayerMode)
-    - [PlotInfo.PlotTag](#-PlotInfo-PlotTag)
-    - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
+  
+- [serverbound_player.proto](#serverbound_player-proto)
+    - [C2SPlayerTeleport](#-C2SPlayerTeleport)
+  
+- [serverbound_plot.proto](#serverbound_plot-proto)
+    - [C2SGetTemplate](#-C2SGetTemplate)
   
 - [Scalar Value Types](#scalar-value-types)
 
 
 
-<a name="mod_api-proto"></a>
+<a name="clientbound_player-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## mod_api.proto
+## clientbound_player.proto
 
 
 
-<a name="-PlayerCurrency"></a>
+<a name="-S2CPlayerCurrency"></a>
 
-### PlayerCurrency
+### S2CPlayerCurrency
 Sent when the player joins the server.
 
 
@@ -39,7 +55,7 @@ Sent when the player joins the server.
 | ----- | ---- | ----- | ----------- |
 | tokens | [int32](#int32) |  | The amount of tokens the player has. |
 | tickets | [int32](#int32) |  | The amount of tickets the player has. |
-| ticket_bundles | [PlayerCurrency.TicketBundle](#PlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
+| ticket_bundles | [S2CPlayerCurrency.TicketBundle](#S2CPlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
 | sparks | [int32](#int32) |  | The amount of sparks the player has. |
 
 
@@ -47,9 +63,9 @@ Sent when the player joins the server.
 
 
 
-<a name="-PlayerCurrency-TicketBundle"></a>
+<a name="-S2CPlayerCurrency-TicketBundle"></a>
 
-### PlayerCurrency.TicketBundle
+### S2CPlayerCurrency.TicketBundle
 Represents an unclaimed ticket bundle.
 
 
@@ -64,9 +80,9 @@ Represents an unclaimed ticket bundle.
 
 
 
-<a name="-PlayerPermissions"></a>
+<a name="-S2CPlayerPermissions"></a>
 
-### PlayerPermissions
+### S2CPlayerPermissions
 Sent when the player joins the server, admins will have all permissions set to their highest level.
 
 
@@ -85,9 +101,9 @@ Sent when the player joins the server, admins will have all permissions set to t
 
 
 
-<a name="-PlayerSwitchMode"></a>
+<a name="-S2CPlayerSwitchMode"></a>
 
-### PlayerSwitchMode
+### S2CPlayerSwitchMode
 Sent when the player switches modes.
 
 
@@ -99,10 +115,26 @@ Sent when the player switches modes.
 
 
 
+ 
 
-<a name="-PlotInfo"></a>
+ 
 
-### PlotInfo
+ 
+
+ 
+
+
+
+<a name="clientbound_plot-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## clientbound_plot.proto
+
+
+
+<a name="-S2CPlotInfo"></a>
+
+### S2CPlotInfo
 Sent when the player joins a plot.
 
 
@@ -121,18 +153,18 @@ Sent when the player joins a plot.
 | is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot, is an administrator, or is the support member in a session. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot, is an administrator, or is the support member in a session. |
-| tags | [PlotInfo.PlotTag](#PlotInfo-PlotTag) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
+| tags | [S2CPlotInfo.PlotTag](#S2CPlotInfo-PlotTag) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
 | handle | [string](#string) |  | The handle of the plot, or empty if none is set. |
-| players | [PlotInfo.PlotPlayer](#PlotInfo-PlotPlayer) | repeated | The players currently on the plot. |
+| players | [S2CPlotInfo.PlotPlayer](#S2CPlotInfo-PlotPlayer) | repeated | The players currently on the plot. |
 
 
 
 
 
 
-<a name="-PlotInfo-PlotPlayer"></a>
+<a name="-S2CPlotInfo-PlotPlayer"></a>
 
-### PlotInfo.PlotPlayer
+### S2CPlotInfo.PlotPlayer
 Represents a player in a plot.
 
 
@@ -150,25 +182,79 @@ Represents a player in a plot.
 
 
 
-<a name="-ServerBooster"></a>
+<a name="-S2CTemplate"></a>
 
-### ServerBooster
+### S2CTemplate
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| json | [string](#string) |  |  |
+
+
+
+
+
+ 
+
+
+<a name="-S2CPlotInfo-PlotTag"></a>
+
+### S2CPlotInfo.PlotTag
+Represents a tag, also known as a category, a plot can have.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ARCADE | 0 | One or multiple fast and fun minigames! |
+| VERSUS | 1 | Compete with other players! |
+| COMBAT | 2 | Fight your enemies! |
+| PARKOUR | 3 | Prove your platforming skills! |
+| ADVENTURE | 4 | Games with many places to explore! |
+| ROLEPLAY | 5 | Become part of an immersive setting or story! |
+| STRATEGY | 6 | Plan your next moves to be victorious! |
+| PUZZLE | 7 | Put your mind to the test! |
+| TRIVIA | 8 | Try to guess the correct answers! |
+| RESOURCES | 9 | Games where you collect resources to advance! |
+| ELIMINATION | 10 | Be the last one standing! |
+| CREATION | 11 | Games in which you can express your creativity! |
+| MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
+
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="clientbound_server-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## clientbound_server.proto
+
+
+
+<a name="-S2CServerBooster"></a>
+
+### S2CServerBooster
 Sent when the player joins the server.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | is_active | [bool](#bool) |  | Whether a booster is currently active. |
-| active_booster | [ServerBooster.ActiveBooster](#ServerBooster-ActiveBooster) | optional | The active booster, if any. |
+| active_booster | [S2CServerBooster.ActiveBooster](#S2CServerBooster-ActiveBooster) | optional | The active booster, if any. |
 
 
 
 
 
 
-<a name="-ServerBooster-ActiveBooster"></a>
+<a name="-S2CServerBooster-ActiveBooster"></a>
 
-### ServerBooster.ActiveBooster
+### S2CServerBooster.ActiveBooster
 Represents an active booster.
 
 
@@ -185,9 +271,9 @@ Represents an active booster.
 
 
 
-<a name="-ServerInfo"></a>
+<a name="-S2CServerInfo"></a>
 
-### ServerInfo
+### S2CServerInfo
 Sent when the player joins the server.
 
 
@@ -196,7 +282,59 @@ Sent when the player joins the server.
 | protocol_version | [string](#string) |  | The version of the protocol in semver format, major versions are not guaranteed to be compatible. |
 | bungee_name | [string](#string) |  | The identifier of the server. |
 | patch_version | [string](#string) |  | The patch version of the server. |
-| server_type | [ServerInfo.DFServerType](#ServerInfo-DFServerType) |  | The type of the server. |
+| server_type | [S2CServerInfo.DFServerType](#S2CServerInfo-DFServerType) |  | The type of the server. |
+
+
+
+
+
+ 
+
+
+<a name="-S2CServerInfo-DFServerType"></a>
+
+### S2CServerInfo.DFServerType
+Represents a server type.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| MAIN | 0 | Main nodes. |
+| BETA | 1 | Node beta. |
+| DEV | 2 | Dev nodes. |
+| PUBLIC_TEST | 3 | Unused. |
+| PUBLIC_EVENT | 4 | Event node. |
+| LOCAL_DEV | 5 | Local dev servers. |
+| PRIVATE | 6 | Private nodes. |
+
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="data_type-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## data_type.proto
+
+
+
+<a name="-Location"></a>
+
+### Location
+Represents a location.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| x | [double](#double) |  |  |
+| y | [double](#double) |  |  |
+| z | [double](#double) |  |  |
+| pitch | [float](#float) |  |  |
+| yaw | [float](#float) |  |  |
 
 
 
@@ -223,45 +361,69 @@ I hope this only releases after the refactor.
 | IDLE | 6 | Spawn (idle) mode. |
 
 
+ 
 
-<a name="-PlotInfo-PlotTag"></a>
+ 
 
-### PlotInfo.PlotTag
-Represents a tag, also known as a category, a plot can have.
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| ARCADE | 0 | One or multiple fast and fun minigames! |
-| VERSUS | 1 | Compete with other players! |
-| COMBAT | 2 | Fight your enemies! |
-| PARKOUR | 3 | Prove your platforming skills! |
-| ADVENTURE | 4 | Games with many places to explore! |
-| ROLEPLAY | 5 | Become part of an immersive setting or story! |
-| STRATEGY | 6 | Plan your next moves to be victorious! |
-| PUZZLE | 7 | Put your mind to the test! |
-| TRIVIA | 8 | Try to guess the correct answers! |
-| RESOURCES | 9 | Games where you collect resources to advance! |
-| ELIMINATION | 10 | Be the last one standing! |
-| CREATION | 11 | Games in which you can express your creativity! |
-| MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
+ 
 
 
 
-<a name="-ServerInfo-DFServerType"></a>
+<a name="serverbound_player-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
 
-### ServerInfo.DFServerType
-Represents a server type.
+## serverbound_player.proto
 
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| MAIN | 0 | Main nodes. |
-| BETA | 1 | Node beta. |
-| DEV | 2 | Dev nodes. |
-| PUBLIC_TEST | 3 | Unused. |
-| PUBLIC_EVENT | 4 | Event node. |
-| LOCAL_DEV | 5 | Local dev servers. |
-| PRIVATE | 6 | Private nodes. |
 
+
+<a name="-C2SPlayerTeleport"></a>
+
+### C2SPlayerTeleport
+Teleports the player to the specified location,
+the player must be building or coding, and the location will be clamped to the plot boundaries.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  |  |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="serverbound_plot-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## serverbound_plot.proto
+
+
+
+<a name="-C2SGetTemplate"></a>
+
+### C2SGetTemplate
+Requests the template at the given location,
+a S2CTemplate packet will be sent as a response.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  |  |
+
+
+
+
+
+ 
 
  
 

@@ -4,10 +4,18 @@
 ## Table of Contents
 
 - [clientbound_player.proto](#clientbound_player-proto)
+    - [S2CChestReference](#-S2CChestReference)
+    - [S2CChestReference.Argument](#-S2CChestReference-Argument)
+    - [S2CChestReference.Note](#-S2CChestReference-Note)
+    - [S2CChestReference.ReturnValue](#-S2CChestReference-ReturnValue)
+    - [S2CChestReference.ReturnValue.Simple](#-S2CChestReference-ReturnValue-Simple)
+    - [S2CChestReference.ReturnValue.Standard](#-S2CChestReference-ReturnValue-Standard)
     - [S2CPlayerCurrency](#-S2CPlayerCurrency)
     - [S2CPlayerCurrency.TicketBundle](#-S2CPlayerCurrency-TicketBundle)
     - [S2CPlayerPermissions](#-S2CPlayerPermissions)
     - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
+  
+    - [S2CChestReference.Value](#-S2CChestReference-Value)
   
 - [clientbound_plot.proto](#clientbound_plot-proto)
     - [S2CCodeTemplate](#-S2CCodeTemplate)
@@ -42,6 +50,108 @@
 <p align="right"><a href="#top">Top</a></p>
 
 ## clientbound_player.proto
+
+
+
+<a name="-S2CChestReference"></a>
+
+### S2CChestReference
+Sent when the player opens a code chest.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| material | [string](#string) |  | The material of the action icon as a namespaced key (e.g. &#34;minecraft:book&#34;). |
+| name | [string](#string) |  | The name of the action as a serialized component in JSON format. |
+| description | [string](#string) | repeated | The description of the action icon as a list of serialized components in JSON format. |
+| additional_info | [S2CChestReference.Note](#S2CChestReference-Note) | repeated | The additional info field of the action icon as a list of serialized components in JSON format. |
+| tags | [int32](#int32) |  | The amount of tags the action has. |
+| arguments | [S2CChestReference.Argument](#S2CChestReference-Argument) | repeated | The arguments for the chest. |
+| return_values | [S2CChestReference.ReturnValue](#S2CChestReference-ReturnValue) | repeated | The return values of the action. |
+
+
+
+
+
+
+<a name="-S2CChestReference-Argument"></a>
+
+### S2CChestReference.Argument
+Represents an argument for the chest.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| type | [S2CChestReference.Value](#S2CChestReference-Value) |  | The type of the argument. |
+| plural | [bool](#bool) |  | Whether the argument is plural. |
+| optional | [bool](#bool) |  | Whether the argument is optional. |
+| description | [string](#string) | repeated | The description of the argument as a list of serialized components in JSON format. |
+| notes | [S2CChestReference.Note](#S2CChestReference-Note) | repeated | Notes for the argument. |
+
+
+
+
+
+
+<a name="-S2CChestReference-Note"></a>
+
+### S2CChestReference.Note
+Represents a note in the notes field of an action icon.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| note | [string](#string) | repeated | The note as a list of serialized components in JSON format. |
+
+
+
+
+
+
+<a name="-S2CChestReference-ReturnValue"></a>
+
+### S2CChestReference.ReturnValue
+Represents a return value of an action.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| standard_value | [S2CChestReference.ReturnValue.Standard](#S2CChestReference-ReturnValue-Standard) |  |  |
+| simple_value | [S2CChestReference.ReturnValue.Simple](#S2CChestReference-ReturnValue-Simple) |  |  |
+
+
+
+
+
+
+<a name="-S2CChestReference-ReturnValue-Simple"></a>
+
+### S2CChestReference.ReturnValue.Simple
+A simple return value, which only contains a text field.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| text | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="-S2CChestReference-ReturnValue-Standard"></a>
+
+### S2CChestReference.ReturnValue.Standard
+A standard return value, which contains the value and descriptions fields.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| value_type | [S2CChestReference.Value](#S2CChestReference-Value) |  |  |
+| descriptions | [string](#string) | repeated |  |
+
+
+
 
 
 
@@ -116,6 +226,37 @@ Sent when the player switches modes.
 
 
  
+
+
+<a name="-S2CChestReference-Value"></a>
+
+### S2CChestReference.Value
+Represents a value type.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ANY_TYPE | 0 | Any value. |
+| VARIABLE | 1 | Variable. |
+| NUMBER | 2 | Number. |
+| TEXT | 3 | String. |
+| COMPONENT | 4 | Styled text. |
+| LOCATION | 5 | Location. |
+| VECTOR | 6 | Vector. |
+| LIST | 7 | List. |
+| DICT | 8 | Dictionary. |
+| POTION | 9 | Potion effect. |
+| PARTICLE | 10 | Particle effect. |
+| SOUND | 11 | Sound. |
+| SPAWN_EGG | 12 | Spawn egg. |
+| PROJECTILE | 13 | Projectile. |
+| VEHICLE | 14 | Vehicle. |
+| ENTITY_TYPE | 15 | Entity type. |
+| BLOCK | 16 | Block. |
+| BLOCK_TAG | 17 | Block tag. |
+| ITEM | 18 | Item. |
+| BYTE | 19 | Byte. |
+| NONE | 20 | None. |
+
 
  
 

@@ -19,6 +19,7 @@
   
 - [clientbound_plot.proto](#clientbound_plot-proto)
     - [S2CCodeTemplate](#-S2CCodeTemplate)
+    - [S2CPlaceTemplateResult](#-S2CPlaceTemplateResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
   
@@ -41,6 +42,7 @@
   
 - [serverbound_plot.proto](#serverbound_plot-proto)
     - [C2SGetTemplate](#-C2SGetTemplate)
+    - [C2SPlaceTemplate](#-C2SPlaceTemplate)
   
 - [Scalar Value Types](#scalar-value-types)
 
@@ -276,12 +278,33 @@ Represents a value type.
 <a name="-S2CCodeTemplate"></a>
 
 ### S2CCodeTemplate
-Send as a response to a C2SGetTemplate message.
+Sent as a response to a C2SGetTemplate message,
+error is true if the player does not have developer permissions on the plot,
+or if the location is not a valid code block position
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | json | [string](#string) |  | The template as a JSON string. |
+| error | [bool](#bool) |  | Whether an error occurred while getting the template. |
+
+
+
+
+
+
+<a name="-S2CPlaceTemplateResult"></a>
+
+### S2CPlaceTemplateResult
+Sent as a response to a C2SPlaceTemplate message,
+error is true if the player does not have developer permissions on the plot,
+or if the location is not a valid code block position,
+or if the template overrides any blocks / exits the plot bounds.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| error | [bool](#bool) |  | Whether an error occurred while placing the template. |
 
 
 
@@ -553,12 +576,35 @@ the player must be building or coding, and the location will be clamped to the p
 
 ### C2SGetTemplate
 Requests the template at the given location,
-a S2CTemplate packet will be sent as a response.
+requires the player to have developer permissions on the plot,
+and the location being a valid code block position.
+An S2CCodeTemplate packet will be sent as a response.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | location | [Location](#Location) |  | The location of the code block to get the template of. |
+
+
+
+
+
+
+<a name="-C2SPlaceTemplate"></a>
+
+### C2SPlaceTemplate
+Requests to place a template at the given location,
+requires the player to have developer permissions on the plot,
+the location being a valid code block position,
+and that the template will not override any blocks nor exit the plot bounds.
+An S2CPlaceTemplateResult packet will be sent as a response.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  | The location of the code block to place the template at. |
+| json | [string](#string) |  | The template JSON string. |
+| data | [string](#string) |  | The template code data. |
 
 
 

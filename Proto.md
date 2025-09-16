@@ -34,15 +34,24 @@
   
 - [data_type.proto](#data_type-proto)
     - [Location](#-Location)
+    - [Template](#-Template)
   
+    - [LineStarterType](#-LineStarterType)
     - [PlayerMode](#-PlayerMode)
   
 - [serverbound_player.proto](#serverbound_player-proto)
     - [C2SPlayerTeleport](#-C2SPlayerTeleport)
   
 - [serverbound_plot.proto](#serverbound_plot-proto)
-    - [C2SGetTemplate](#-C2SGetTemplate)
-    - [C2SPlaceTemplate](#-C2SPlaceTemplate)
+    - [C2SCodeOperation](#-C2SCodeOperation)
+    - [C2SMultiCodeOperations](#-C2SMultiCodeOperations)
+    - [DeleteByBlockOperation](#-DeleteByBlockOperation)
+    - [DeleteByLocationOperation](#-DeleteByLocationOperation)
+    - [GetByBlockOperation](#-GetByBlockOperation)
+    - [GetByLocationOperation](#-GetByLocationOperation)
+    - [PlaceOperation](#-PlaceOperation)
+    - [ReplaceByBlockOperation](#-ReplaceByBlockOperation)
+    - [ReplaceByLocationOperation](#-ReplaceByLocationOperation)
   
 - [Scalar Value Types](#scalar-value-types)
 
@@ -504,7 +513,37 @@ Represents a location.
 
 
 
+
+<a name="-Template"></a>
+
+### Template
+Represents a code template.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| json | [string](#string) |  | The template JSON string. |
+| data | [string](#string) |  | The template code data. |
+
+
+
+
+
  
+
+
+<a name="-LineStarterType"></a>
+
+### LineStarterType
+Represents a line starter type.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| PLAYER_EVENT | 0 | A Player Event. |
+| ENTITY_EVENT | 1 | An Entity Event. |
+| FUNCTION | 2 | A Function. |
+| PROCESS | 3 | A Process. |
+
 
 
 <a name="-PlayerMode"></a>
@@ -572,39 +611,166 @@ the player must be building or coding, and the location will be clamped to the p
 
 
 
-<a name="-C2SGetTemplate"></a>
+<a name="-C2SCodeOperation"></a>
 
-### C2SGetTemplate
-Requests the template at the given location,
-requires the player to have developer permissions on the plot,
-and the location being a valid code block position.
-An S2CCodeTemplate packet will be sent as a response.
+### C2SCodeOperation
+Requests a code operation.
+An S2CCodeOperationResult packet will be sent as a response, the relevant field will be set depending on the operation requested.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location of the code block to get the template of. |
+| get_by_location | [GetByLocationOperation](#GetByLocationOperation) |  | The operation to get the template for the code block at the given location. |
+| get_by_block | [GetByBlockOperation](#GetByBlockOperation) |  | The operation to get the template for the code block with the given line starter type and action name. |
+| place | [PlaceOperation](#PlaceOperation) |  | The operation to place a template at the given location. |
+| delete_by_location | [DeleteByLocationOperation](#DeleteByLocationOperation) |  | The operation to delete the code block at the given location. |
+| delete_by_block | [DeleteByBlockOperation](#DeleteByBlockOperation) |  | The operation to delete the code block with the given line starter type and action name. |
+| replace_by_location | [ReplaceByLocationOperation](#ReplaceByLocationOperation) |  | The operation to replace the code block at the given location with the given template. |
+| replace_by_block | [ReplaceByBlockOperation](#ReplaceByBlockOperation) |  | The operation to replace the code block with the given line starter type and action name with the given template. |
 
 
 
 
 
 
-<a name="-C2SPlaceTemplate"></a>
+<a name="-C2SMultiCodeOperations"></a>
 
-### C2SPlaceTemplate
+### C2SMultiCodeOperations
+Requests multiple code operations in one packet.
+An S2CMultiCodeOperationResult packet will be sent as a response, containing the results of all operations requested.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| operations | [C2SCodeOperation](#C2SCodeOperation) | repeated | The operations to perform. |
+
+
+
+
+
+
+<a name="-DeleteByBlockOperation"></a>
+
+### DeleteByBlockOperation
+Requests to delete the code block with the given line starter type and action name,
+requires the player to have developer permissions on the plot,
+and that the code block exists.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to delete. |
+| action | [string](#string) |  | The sign action name of the code block to delete. |
+
+
+
+
+
+
+<a name="-DeleteByLocationOperation"></a>
+
+### DeleteByLocationOperation
+Requests to delete the code block at the given location,
+requires the player to have developer permissions on the plot,
+and the location being a valid line starter.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  | The location of the code block to delete. |
+
+
+
+
+
+
+<a name="-GetByBlockOperation"></a>
+
+### GetByBlockOperation
+Requests to get the template for the code block with the given line starter type and action name,
+requires the player to have developer permissions on the plot,
+and that the code block exists.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to get the template for. |
+| action | [string](#string) |  | The sign action name of the code block to get the template for. |
+
+
+
+
+
+
+<a name="-GetByLocationOperation"></a>
+
+### GetByLocationOperation
+Requests to get the template for the code block at the given location,
+requires the player to have developer permissions on the plot,
+and the location being a valid line starter.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  | The location of the code block to get the template for. |
+
+
+
+
+
+
+<a name="-PlaceOperation"></a>
+
+### PlaceOperation
 Requests to place a template at the given location,
 requires the player to have developer permissions on the plot,
-the location being a valid code block position,
+the location being a valid line starter,
 and that the template will not override any blocks nor exit the plot bounds.
-An S2CPlaceTemplateResult packet will be sent as a response.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location of the code block to place the template at. |
-| json | [string](#string) |  | The template JSON string. |
-| data | [string](#string) |  | The template code data. |
+| location | [Location](#Location) |  | The location to place the template at. |
+| template | [Template](#Template) |  | The template to place. |
+
+
+
+
+
+
+<a name="-ReplaceByBlockOperation"></a>
+
+### ReplaceByBlockOperation
+Requests to replace the code block with the given line starter type and action name with the given template,
+requires the player to have developer permissions on the plot,
+and that the code block exists,
+and that the template will not override any blocks nor exit the plot bounds (except for the blocks being replaced).
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to replace. |
+| action | [string](#string) |  | The sign action name of the code block to replace. |
+| template | [Template](#Template) |  | The template to replace the code block with. |
+
+
+
+
+
+
+<a name="-ReplaceByLocationOperation"></a>
+
+### ReplaceByLocationOperation
+Requests to replace the code block at the given location with the given template,
+requires the player to have developer permissions on the plot,
+the location being a valid line starter,
+and that the template will not override any blocks nor exit the plot bounds (except for the blocks being replaced).
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  | The location of the code block to replace. |
+| template | [Template](#Template) |  | The template to replace the code block with. |
 
 
 

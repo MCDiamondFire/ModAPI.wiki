@@ -18,8 +18,8 @@
     - [S2CChestReference.Value](#-S2CChestReference-Value)
   
 - [clientbound_plot.proto](#clientbound_plot-proto)
-    - [S2CCodeTemplate](#-S2CCodeTemplate)
-    - [S2CPlaceTemplateResult](#-S2CPlaceTemplateResult)
+    - [S2CCodeOperationResult](#-S2CCodeOperationResult)
+    - [S2CMultiCodeOperationsResult](#-S2CMultiCodeOperationsResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
   
@@ -284,36 +284,34 @@ Represents a value type.
 
 
 
-<a name="-S2CCodeTemplate"></a>
+<a name="-S2CCodeOperationResult"></a>
 
-### S2CCodeTemplate
-Sent as a response to a C2SGetTemplate message,
-error is true if the player does not have developer permissions on the plot,
-or if the location is not a valid code block position
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| json | [string](#string) |  | The template as a JSON string. |
-| error | [bool](#bool) |  | Whether an error occurred while getting the template. |
-
-
-
-
-
-
-<a name="-S2CPlaceTemplateResult"></a>
-
-### S2CPlaceTemplateResult
-Sent as a response to a C2SPlaceTemplate message,
-error is true if the player does not have developer permissions on the plot,
-or if the location is not a valid code block position,
-or if the template overrides any blocks / exits the plot bounds.
+### S2CCodeOperationResult
+Sent as a response to a C2SCodeOperation message,
+error is true if the operation failed (see each operation for details),
+template is not empty only if a get operation succeeded.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| error | [bool](#bool) |  | Whether an error occurred while placing the template. |
+| error | [bool](#bool) |  | true if the operation failed, false otherwise |
+| template | [string](#string) |  | The template JSON string, only if a get operation succeeded. |
+
+
+
+
+
+
+<a name="-S2CMultiCodeOperationsResult"></a>
+
+### S2CMultiCodeOperationsResult
+Sent as a response to a C2SMultiCodeOperations message,
+contains the results of all operations requested.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| results | [S2CCodeOperationResult](#S2CCodeOperationResult) | repeated | The results of all operations requested. |
 
 
 

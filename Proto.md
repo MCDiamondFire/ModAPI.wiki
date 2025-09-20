@@ -22,6 +22,8 @@
     - [S2CMultiCodeOperationsResult](#-S2CMultiCodeOperationsResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
+    - [S2CPlotLineStarters](#-S2CPlotLineStarters)
+    - [S2CPlotLineStarters.CodeLineStarter](#-S2CPlotLineStarters-CodeLineStarter)
   
     - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
   
@@ -367,6 +369,38 @@ Represents a player in a plot.
 
 
 
+
+<a name="-S2CPlotLineStarters"></a>
+
+### S2CPlotLineStarters
+Sent when the player joins a plot or when the line starters change,
+requires the player to have developer permissions on the plot.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| line_starter | [S2CPlotLineStarters.CodeLineStarter](#S2CPlotLineStarters-CodeLineStarter) | repeated |  |
+
+
+
+
+
+
+<a name="-S2CPlotLineStarters-CodeLineStarter"></a>
+
+### S2CPlotLineStarters.CodeLineStarter
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [Location](#Location) |  |  |
+| chest | [S2CChestReference](#S2CChestReference) | optional |  |
+
+
+
+
+
  
 
 
@@ -611,8 +645,8 @@ the player must be building or coding, and the location will be clamped to the p
 <a name="-C2SCodeOperation"></a>
 
 ### C2SCodeOperation
-Requests a code operation.
-An S2CCodeOperationResult packet will be sent as a response, the relevant field will be set depending on the operation requested.
+Requests to execute a code operation.
+An S2CCodeOperationResult message will be sent as a response, the relevant field will be set depending on the operation requested.
 
 
 | Field | Type | Label | Description |
@@ -633,8 +667,8 @@ An S2CCodeOperationResult packet will be sent as a response, the relevant field 
 <a name="-C2SMultiCodeOperations"></a>
 
 ### C2SMultiCodeOperations
-Requests multiple code operations in one packet.
-An S2CMultiCodeOperationResult packet will be sent as a response, containing the results of all operations requested.
+Requests to execute multiple code operations in one message.
+An S2CMultiCodeOperationResult message will be sent as a response, containing the results of all operations requested.
 
 
 | Field | Type | Label | Description |

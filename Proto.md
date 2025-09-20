@@ -36,7 +36,7 @@
     - [Location](#-Location)
     - [Template](#-Template)
   
-    - [LineStarterType](#-LineStarterType)
+    - [LineStarterBlock](#-LineStarterBlock)
     - [PlayerMode](#-PlayerMode)
   
 - [serverbound_player.proto](#serverbound_player-proto)
@@ -530,15 +530,14 @@ Represents a code template.
  
 
 
-<a name="-LineStarterType"></a>
+<a name="-LineStarterBlock"></a>
 
-### LineStarterType
+### LineStarterBlock
 Represents a line starter type.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| PLAYER_EVENT | 0 | A Player Event. |
-| ENTITY_EVENT | 1 | An Entity Event. |
+| EVENT | 0 | A Player / Entity Event. |
 | FUNCTION | 2 | A Function. |
 | PROCESS | 3 | A Process. |
 
@@ -657,7 +656,7 @@ and that the code block exists.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to delete. |
+| type | [LineStarterBlock](#LineStarterBlock) |  | The type of line starter of the code block to delete. |
 | action | [string](#string) |  | The sign action name of the code block to delete. |
 
 
@@ -692,7 +691,7 @@ and that the code block exists.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to get the template for. |
+| type | [LineStarterBlock](#LineStarterBlock) |  | The type of line starter of the code block to get the template for. |
 | action | [string](#string) |  | The sign action name of the code block to get the template for. |
 
 
@@ -747,7 +746,7 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterType](#LineStarterType) |  | The type of line starter of the code block to replace. |
+| type | [LineStarterBlock](#LineStarterBlock) |  | The type of line starter of the code block to replace. |
 | action | [string](#string) |  | The sign action name of the code block to replace. |
 | template | [Template](#Template) |  | The template to replace the code block with. |
 

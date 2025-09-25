@@ -24,6 +24,7 @@
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
     - [S2CPlotLineStarters](#-S2CPlotLineStarters)
     - [S2CPlotLineStarters.CodeLineStarter](#-S2CPlotLineStarters-CodeLineStarter)
+    - [S2CPlotProfiling](#-S2CPlotProfiling)
   
     - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
   
@@ -396,6 +397,23 @@ requires the player to have developer permissions on the plot.
 | ----- | ---- | ----- | ----------- |
 | location | [Location](#Location) |  |  |
 | chest | [S2CChestReference](#S2CChestReference) | optional |  |
+
+
+
+
+
+
+<a name="-S2CPlotProfiling"></a>
+
+### S2CPlotProfiling
+Sent when the plot finishes a lag measurement,
+requires the player to have developer permissions on the plot,
+and be profiling the plot.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| cpu_usage | [int32](#int32) |  | The CPU usage of the plot in percentage (0 to 100). |
 
 
 

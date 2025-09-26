@@ -22,6 +22,7 @@
     - [S2CMultiCodeOperationsResult](#-S2CMultiCodeOperationsResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
+    - [S2CPlotInfo.Region](#-S2CPlotInfo-Region)
     - [S2CPlotLineStarters](#-S2CPlotLineStarters)
     - [S2CPlotLineStarters.CodeLineStarter](#-S2CPlotLineStarters-CodeLineStarter)
     - [S2CPlotProfiling](#-S2CPlotProfiling)
@@ -334,11 +335,9 @@ Sent when the player joins a plot.
 | owner_name | [string](#string) |  | The name of the owner of the plot. |
 | owner_uuid | [string](#string) |  | The UUID of the owner of the plot (36 characters including dashes). |
 | plot_size | [int32](#int32) |  | The size of the plot (1 = Basic, 2 = Large, 3 = Massive, 4 = Mega). |
-| plot_min_x | [int32](#int32) |  | The minimum X coordinate of the plot. |
-| plot_min_z | [int32](#int32) |  | The minimum Z coordinate of the plot. |
-| spawn_pos_x | [double](#double) |  | The spawn X coordinate of the plot. |
-| spawn_pos_y | [double](#double) |  | The spawn Y coordinate of the plot. |
-| spawn_pos_z | [double](#double) |  | The spawn Z coordinate of the plot. |
+| build_region | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The build region of the plot. |
+| code_region | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The code region of the plot. |
+| spawn_pos | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The spawn location of the plot. |
 | is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot, is an administrator, or is the support member in a session. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot, is an administrator, or is the support member in a session. |
@@ -365,6 +364,22 @@ Represents a player in a plot.
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
 | mode | [PlayerMode](#PlayerMode) |  | The mode the player is in. |
+
+
+
+
+
+
+<a name="-S2CPlotInfo-Region"></a>
+
+### S2CPlotInfo.Region
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| min | [Location](#Location) |  | The minimum corner of the region. |
+| max | [Location](#Location) |  | The maximum corner of the region. |
 
 
 

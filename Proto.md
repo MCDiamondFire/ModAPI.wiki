@@ -37,8 +37,8 @@
     - [S2CServerInfo.DFServerType](#-S2CServerInfo-DFServerType)
   
 - [data_type.proto](#data_type-proto)
-    - [Location](#-Location)
     - [Template](#-Template)
+    - [WorldLocation](#-WorldLocation)
   
     - [LineStarterBlock](#-LineStarterBlock)
     - [PlayerMode](#-PlayerMode)
@@ -378,8 +378,8 @@ Represents a player in a plot.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| min | [Location](#Location) |  | The minimum corner of the region. |
-| max | [Location](#Location) |  | The maximum corner of the region. |
+| min | [WorldLocation](#WorldLocation) |  | The minimum corner of the region. |
+| max | [WorldLocation](#WorldLocation) |  | The maximum corner of the region. |
 
 
 
@@ -410,7 +410,7 @@ requires the player to have developer permissions on the plot.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  |  |
+| location | [WorldLocation](#WorldLocation) |  |  |
 | chest | [S2CChestReference](#S2CChestReference) | optional |  |
 
 
@@ -560,25 +560,6 @@ Represents a server type.
 
 
 
-<a name="-Location"></a>
-
-### Location
-Represents a location.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| x | [double](#double) |  | The X coordinate. |
-| y | [double](#double) |  | The Y coordinate. |
-| z | [double](#double) |  | The Z coordinate. |
-| pitch | [float](#float) |  | The pitch. |
-| yaw | [float](#float) |  | The yaw. |
-
-
-
-
-
-
 <a name="-Template"></a>
 
 ### Template
@@ -589,6 +570,25 @@ Represents a code template.
 | ----- | ---- | ----- | ----------- |
 | json | [string](#string) |  | The template JSON string. |
 | data | [string](#string) |  | The template code data. |
+
+
+
+
+
+
+<a name="-WorldLocation"></a>
+
+### WorldLocation
+Represents a location.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| x | [double](#double) |  | The X coordinate. |
+| y | [double](#double) |  | The Y coordinate. |
+| z | [double](#double) |  | The Z coordinate. |
+| pitch | [float](#float) |  | The pitch. |
+| yaw | [float](#float) |  | The yaw. |
 
 
 
@@ -652,7 +652,7 @@ the player must be building or coding, and the location will be clamped to the p
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location to teleport to. |
+| location | [WorldLocation](#WorldLocation) |  | The location to teleport to. |
 
 
 
@@ -741,7 +741,7 @@ and the location being a valid line starter.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location of the code block to delete. |
+| location | [WorldLocation](#WorldLocation) |  | The location of the code block to delete. |
 
 
 
@@ -751,7 +751,7 @@ and the location being a valid line starter.
 <a name="-GetByBlockOperation"></a>
 
 ### GetByBlockOperation
-Requests to get the template for the code block with the given line starter type and action name,
+Requests to get the template for the given line starter type and action name,
 requires the player to have developer permissions on the plot,
 and that the code block exists.
 
@@ -770,13 +770,15 @@ and that the code block exists.
 
 ### GetByLocationOperation
 Requests to get the template for the code block at the given location,
+if the location is a line starter, the entire line will be returned,
+otherwise only the code block will be returned,
 requires the player to have developer permissions on the plot,
 and the location being a valid line starter.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location of the code block to get the template for. |
+| location | [WorldLocation](#WorldLocation) |  | The location of the code block to get the template for. |
 
 
 
@@ -794,7 +796,7 @@ and that the template will not override any blocks nor exit the plot bounds.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location to place the template at. |
+| location | [WorldLocation](#WorldLocation) |  | The location to place the template at. |
 | template | [Template](#Template) |  | The template to place. |
 
 
@@ -833,7 +835,7 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [Location](#Location) |  | The location of the code block to replace. |
+| location | [WorldLocation](#WorldLocation) |  | The location of the code block to replace. |
 | template | [Template](#Template) |  | The template to replace the code block with. |
 
 

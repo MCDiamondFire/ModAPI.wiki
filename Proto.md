@@ -33,10 +33,12 @@
     - [S2CPlotLineStarterUpdate.Action](#-S2CPlotLineStarterUpdate-Action)
   
 - [clientbound_server.proto](#clientbound_server-proto)
+    - [S2CConnectionResult](#-S2CConnectionResult)
     - [S2CServerBooster](#-S2CServerBooster)
     - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
     - [S2CServerInfo](#-S2CServerInfo)
   
+    - [S2CConnectionResult.Error](#-S2CConnectionResult-Error)
     - [S2CServerInfo.DFServerType](#-S2CServerInfo-DFServerType)
   
 - [data_type.proto](#data_type-proto)
@@ -47,7 +49,6 @@
     - [PlayerMode](#-PlayerMode)
   
 - [serverbound_player.proto](#serverbound_player-proto)
-    - [C2SModAPIConnect](#-C2SModAPIConnect)
     - [C2SPlayerTeleport](#-C2SPlayerTeleport)
   
 - [serverbound_plot.proto](#serverbound_plot-proto)
@@ -60,6 +61,9 @@
     - [PlaceOperation](#-PlaceOperation)
     - [ReplaceByBlockOperation](#-ReplaceByBlockOperation)
     - [ReplaceByLocationOperation](#-ReplaceByLocationOperation)
+  
+- [serverbound_server.proto](#serverbound_server-proto)
+    - [C2SModAPIConnect](#-C2SModAPIConnect)
   
 - [Scalar Value Types](#scalar-value-types)
 
@@ -136,8 +140,8 @@ Represents a return value of an action.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| standard_value | [S2CChestReference.ReturnValue.Standard](#S2CChestReference-ReturnValue-Standard) |  |  |
-| simple_value | [S2CChestReference.ReturnValue.Simple](#S2CChestReference-ReturnValue-Simple) |  |  |
+| standard_value | [S2CChestReference.ReturnValue.Standard](#S2CChestReference-ReturnValue-Standard) |  | A standard return value. |
+| simple_value | [S2CChestReference.ReturnValue.Simple](#S2CChestReference-ReturnValue-Simple) |  | A simple return value. |
 
 
 
@@ -152,7 +156,7 @@ A simple return value, which only contains a text field.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| text | [string](#string) |  |  |
+| text | [string](#string) |  | The text of the return value as a serialized component in JSON format. |
 
 
 
@@ -167,8 +171,8 @@ A standard return value, which contains the value and descriptions fields.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| value_type | [S2CChestReference.Value](#S2CChestReference-Value) |  |  |
-| descriptions | [string](#string) | repeated |  |
+| value_type | [S2CChestReference.Value](#S2CChestReference-Value) |  | The value type of the return value. |
+| descriptions | [string](#string) | repeated | The description of the return value as a list of serialized components in JSON format. |
 
 
 
@@ -394,7 +398,7 @@ Represents a player in a plot.
 <a name="-S2CPlotInfo-Region"></a>
 
 ### S2CPlotInfo.Region
-
+Represents a cuboid region in the world.
 
 
 | Field | Type | Label | Description |
@@ -462,7 +466,7 @@ and be profiling the plot.
 <a name="-S2CCodeOperationResult-Error"></a>
 
 ### S2CCodeOperationResult.Error
-
+Represents an error that occurred while performing a code operation.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -507,7 +511,7 @@ Represents a tag, also known as a category, a plot can have.
 <a name="-S2CPlotLineStarterUpdate-Action"></a>
 
 ### S2CPlotLineStarterUpdate.Action
-
+Represents an action performed on a line starter.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -527,6 +531,21 @@ Represents a tag, also known as a category, a plot can have.
 <p align="right"><a href="#top">Top</a></p>
 
 ## clientbound_server.proto
+
+
+
+<a name="-S2CConnectionResult"></a>
+
+### S2CConnectionResult
+Sent as a response to a C2SModAPIConnect message.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| error | [S2CConnectionResult.Error](#S2CConnectionResult-Error) | optional | The error, if any. |
+
+
+
 
 
 
@@ -568,7 +587,7 @@ Represents an active booster.
 <a name="-S2CServerInfo"></a>
 
 ### S2CServerInfo
-Sent when the player joins the server.
+Sent when the player joins the server, the server is ready to accept a S2CModAPIConnect message.
 
 
 | Field | Type | Label | Description |
@@ -583,6 +602,19 @@ Sent when the player joins the server.
 
 
  
+
+
+<a name="-S2CConnectionResult-Error"></a>
+
+### S2CConnectionResult.Error
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| NONE | 0 | No error, the connection was successful. |
+| INVALID_PROTOCOL | 1 | The given protocol version is invalid. |
+| INCOMPATIBLE_PROTOCOL | 2 | The given protocol version is incompatible with the server. |
+
 
 
 <a name="-S2CServerInfo-DFServerType"></a>
@@ -696,23 +728,6 @@ I hope this only releases after the refactor.
 <p align="right"><a href="#top">Top</a></p>
 
 ## serverbound_player.proto
-
-
-
-<a name="-C2SModAPIConnect"></a>
-
-### C2SModAPIConnect
-Notifies the server you are interested in receiving ModAPI messages.
-This must be sent before any ModAPI messages are sent by the client.
-If the protocol versions are major version incompatible, the request will be voided.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| protocol_version | [string](#string) |  | The version of the protocol the client is using. |
-
-
-
 
 
 
@@ -910,6 +925,39 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 | ----- | ---- | ----- | ----------- |
 | location | [WorldLocation](#WorldLocation) |  | The location of the code block to replace. |
 | template | [Template](#Template) |  | The template to replace the code block with. |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="serverbound_server-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## serverbound_server.proto
+
+
+
+<a name="-C2SModAPIConnect"></a>
+
+### C2SModAPIConnect
+Notifies the server you are interested in receiving ModAPI messages.
+This must be sent before any ModAPI messages are sent by the client.
+A S2CConnectionResult message will be sent in response.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| protocol_version | [string](#string) |  | The version of the protocol the client is using. |
 
 
 

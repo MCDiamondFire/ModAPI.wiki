@@ -33,13 +33,14 @@
     - [S2CPlotLineStarterUpdate.Action](#-S2CPlotLineStarterUpdate-Action)
   
 - [clientbound_server.proto](#clientbound_server-proto)
-    - [S2CConnectionResult](#-S2CConnectionResult)
+    - [S2CHandshakeResponse](#-S2CHandshakeResponse)
+    - [S2CHello](#-S2CHello)
     - [S2CServerBooster](#-S2CServerBooster)
     - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
-    - [S2CServerInfo](#-S2CServerInfo)
+    - [ServerInfo](#-ServerInfo)
   
-    - [S2CConnectionResult.Error](#-S2CConnectionResult-Error)
-    - [S2CServerInfo.DFServerType](#-S2CServerInfo-DFServerType)
+    - [S2CHandshakeResponse.Error](#-S2CHandshakeResponse-Error)
+    - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
   
 - [data_type.proto](#data_type-proto)
     - [Template](#-Template)
@@ -63,7 +64,7 @@
     - [ReplaceByLocationOperation](#-ReplaceByLocationOperation)
   
 - [serverbound_server.proto](#serverbound_server-proto)
-    - [C2SModAPIConnect](#-C2SModAPIConnect)
+    - [C2SHandshakeRequest](#-C2SHandshakeRequest)
   
 - [Scalar Value Types](#scalar-value-types)
 
@@ -534,15 +535,26 @@ Represents an action performed on a line starter.
 
 
 
-<a name="-S2CConnectionResult"></a>
+<a name="-S2CHandshakeResponse"></a>
 
-### S2CConnectionResult
-Sent as a response to a C2SModAPIConnect message.
+### S2CHandshakeResponse
+Sent as a response to a C2SHandshakeRequest message.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| error | [S2CConnectionResult.Error](#S2CConnectionResult-Error) | optional | The error, if any. |
+| error | [S2CHandshakeResponse.Error](#S2CHandshakeResponse-Error) |  | The error that occurred, if any. |
+| server_info | [ServerInfo](#ServerInfo) |  | The server info, if the connection was successful. |
+
+
+
+
+
+
+<a name="-S2CHello"></a>
+
+### S2CHello
+Sent by the server when the player connects to it, respond with C2SHandshakeRequest.
 
 
 
@@ -584,10 +596,10 @@ Represents an active booster.
 
 
 
-<a name="-S2CServerInfo"></a>
+<a name="-ServerInfo"></a>
 
-### S2CServerInfo
-Sent when the player joins the server, the server is ready to accept a S2CModAPIConnect message.
+### ServerInfo
+Represents information about the server.
 
 
 | Field | Type | Label | Description |
@@ -595,7 +607,7 @@ Sent when the player joins the server, the server is ready to accept a S2CModAPI
 | protocol_version | [string](#string) |  | The version of the protocol in semver format, major versions are not guaranteed to be compatible. |
 | bungee_name | [string](#string) |  | The identifier of the server. |
 | patch_version | [string](#string) |  | The patch version of the server. |
-| server_type | [S2CServerInfo.DFServerType](#S2CServerInfo-DFServerType) |  | The type of the server. |
+| server_type | [ServerInfo.DFServerType](#ServerInfo-DFServerType) |  | The type of the server. |
 
 
 
@@ -604,9 +616,9 @@ Sent when the player joins the server, the server is ready to accept a S2CModAPI
  
 
 
-<a name="-S2CConnectionResult-Error"></a>
+<a name="-S2CHandshakeResponse-Error"></a>
 
-### S2CConnectionResult.Error
+### S2CHandshakeResponse.Error
 
 
 | Name | Number | Description |
@@ -614,12 +626,13 @@ Sent when the player joins the server, the server is ready to accept a S2CModAPI
 | NONE | 0 | No error, the connection was successful. |
 | INVALID_PROTOCOL | 1 | The given protocol version is invalid. |
 | INCOMPATIBLE_PROTOCOL | 2 | The given protocol version is incompatible with the server. |
+| ALREADY_CONNECTED | 3 | The player is already connected. |
 
 
 
-<a name="-S2CServerInfo-DFServerType"></a>
+<a name="-ServerInfo-DFServerType"></a>
 
-### S2CServerInfo.DFServerType
+### ServerInfo.DFServerType
 Represents a server type.
 
 | Name | Number | Description |
@@ -947,9 +960,9 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 
 
-<a name="-C2SModAPIConnect"></a>
+<a name="-C2SHandshakeRequest"></a>
 
-### C2SModAPIConnect
+### C2SHandshakeRequest
 Notifies the server you are interested in receiving ModAPI messages.
 This must be sent before any ModAPI messages are sent by the client.
 A S2CConnectionResult message will be sent in response.

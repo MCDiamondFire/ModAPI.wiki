@@ -18,17 +18,19 @@
     - [S2CChestReference.Value](#-S2CChestReference-Value)
   
 - [clientbound_plot.proto](#clientbound_plot-proto)
+    - [CodeLineStarter](#-CodeLineStarter)
     - [S2CCodeOperationResult](#-S2CCodeOperationResult)
     - [S2CMultiCodeOperationsResult](#-S2CMultiCodeOperationsResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
     - [S2CPlotInfo.Region](#-S2CPlotInfo-Region)
+    - [S2CPlotLineStarterUpdate](#-S2CPlotLineStarterUpdate)
     - [S2CPlotLineStarters](#-S2CPlotLineStarters)
-    - [S2CPlotLineStarters.CodeLineStarter](#-S2CPlotLineStarters-CodeLineStarter)
     - [S2CPlotProfiling](#-S2CPlotProfiling)
   
     - [S2CCodeOperationResult.Error](#-S2CCodeOperationResult-Error)
     - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
+    - [S2CPlotLineStarterUpdate.Action](#-S2CPlotLineStarterUpdate-Action)
   
 - [clientbound_server.proto](#clientbound_server-proto)
     - [S2CServerBooster](#-S2CServerBooster)
@@ -73,7 +75,8 @@
 <a name="-S2CChestReference"></a>
 
 ### S2CChestReference
-Sent when the player opens a code chest.
+Represents a reference to an action and its arguments,
+sent when the player opens a code chest and bundled in other messages.
 
 
 | Field | Type | Label | Description |
@@ -290,6 +293,22 @@ Represents a value type.
 
 
 
+<a name="-CodeLineStarter"></a>
+
+### CodeLineStarter
+Represents a code line starter in the plot.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [WorldLocation](#WorldLocation) |  | The location of the line starter. |
+| chest | [S2CChestReference](#S2CChestReference) | optional | The action reference. |
+
+
+
+
+
+
 <a name="-S2CCodeOperationResult"></a>
 
 ### S2CCodeOperationResult
@@ -388,32 +407,33 @@ Represents a player in a plot.
 
 
 
-<a name="-S2CPlotLineStarters"></a>
+<a name="-S2CPlotLineStarterUpdate"></a>
 
-### S2CPlotLineStarters
-Sent when the player joins a plot or when the line starters change,
+### S2CPlotLineStarterUpdate
+Sent when a line starter is added or removed from the plot,
 requires the player to have developer permissions on the plot.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| line_starter | [S2CPlotLineStarters.CodeLineStarter](#S2CPlotLineStarters-CodeLineStarter) | repeated |  |
+| line_starter | [CodeLineStarter](#CodeLineStarter) |  | The line starter that was added or removed. |
+| action | [S2CPlotLineStarterUpdate.Action](#S2CPlotLineStarterUpdate-Action) |  | The action performed. |
 
 
 
 
 
 
-<a name="-S2CPlotLineStarters-CodeLineStarter"></a>
+<a name="-S2CPlotLineStarters"></a>
 
-### S2CPlotLineStarters.CodeLineStarter
-
+### S2CPlotLineStarters
+Sent when the player joins a plot,
+requires the player to have developer permissions on the plot.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  |  |
-| chest | [S2CChestReference](#S2CChestReference) | optional |  |
+| line_starter | [CodeLineStarter](#CodeLineStarter) | repeated | The line starters on the plot. |
 
 
 
@@ -481,6 +501,18 @@ Represents a tag, also known as a category, a plot can have.
 | ELIMINATION | 10 | Be the last one standing! |
 | CREATION | 11 | Games in which you can express your creativity! |
 | MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
+
+
+
+<a name="-S2CPlotLineStarterUpdate-Action"></a>
+
+### S2CPlotLineStarterUpdate.Action
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ADD | 0 | A line starter was added. |
+| REMOVE | 1 | A line starter was removed. |
 
 
  

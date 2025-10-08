@@ -27,6 +27,7 @@
     - [S2CPlotLineStarters.CodeLineStarter](#-S2CPlotLineStarters-CodeLineStarter)
     - [S2CPlotProfiling](#-S2CPlotProfiling)
   
+    - [S2CCodeOperationResult.Error](#-S2CCodeOperationResult-Error)
     - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
   
 - [clientbound_server.proto](#clientbound_server-proto)
@@ -298,7 +299,7 @@ template is not empty only if a get operation succeeded.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| error | [bool](#bool) |  | true if the operation failed, false otherwise |
+| error | [S2CCodeOperationResult.Error](#S2CCodeOperationResult-Error) |  | true if the operation failed, false otherwise |
 | template | [string](#string) |  | The template JSON string, only if a get operation succeeded. |
 
 
@@ -435,6 +436,28 @@ and be profiling the plot.
 
 
  
+
+
+<a name="-S2CCodeOperationResult-Error"></a>
+
+### S2CCodeOperationResult.Error
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| NONE | 0 | No error, the operation succeeded. |
+| NO_PERMISSION | 1 | The player does not have developer permissions on the plot. |
+| NO_LOCATION | 2 | No location was provided for an operation that requires one. |
+| INVALID_LOCATION | 3 | The provided location is not within the code region of the plot or is an invalid code block position. |
+| NO_ACTION | 4 | No action was provided for an operation that requires one. |
+| ACTION_NOT_FOUND | 5 | The provided action or line starter was not found on the plot. |
+| NO_LOCATION_OR_TEMPLATE | 6 | Either a location or a template were not provided for an operation that requires both. |
+| INVALID_LOCATION_OR_TEMPLATE | 7 | The provided location is invalid or the provided template is not a valid code template. |
+| TEMPLATE_NOT_FIT | 8 | The provided template does not fit in the code region at the provided location. |
+| INVALID_TEMPLATE | 10 | The provided template is not a valid code template. |
+| INTERNAL_ERROR | 9 | An internal error occurred while performing the operation. |
+| NO_OPERATION | 11 | No operation was provided. |
+
 
 
 <a name="-S2CPlotInfo-PlotTag"></a>

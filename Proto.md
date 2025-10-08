@@ -45,6 +45,7 @@
     - [PlayerMode](#-PlayerMode)
   
 - [serverbound_player.proto](#serverbound_player-proto)
+    - [C2SModAPIConnect](#-C2SModAPIConnect)
     - [C2SPlayerTeleport](#-C2SPlayerTeleport)
   
 - [serverbound_plot.proto](#serverbound_plot-proto)
@@ -663,6 +664,23 @@ I hope this only releases after the refactor.
 <p align="right"><a href="#top">Top</a></p>
 
 ## serverbound_player.proto
+
+
+
+<a name="-C2SModAPIConnect"></a>
+
+### C2SModAPIConnect
+Notifies the server you are interested in receiving ModAPI messages.
+This must be sent before any ModAPI messages are sent by the client.
+If the protocol versions are major version incompatible, the request will be voided.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| protocol_version | [string](#string) |  | The version of the protocol the client is using. |
+
+
+
 
 
 

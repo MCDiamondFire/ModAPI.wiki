@@ -4,15 +4,16 @@
 ## Table of Contents
 
 - [clientbound_player.proto](#clientbound_player-proto)
+    - [PlayerCurrency](#-PlayerCurrency)
+    - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
+    - [PlayerInfo](#-PlayerInfo)
+    - [PlayerPermissions](#-PlayerPermissions)
     - [S2CChestReference](#-S2CChestReference)
     - [S2CChestReference.Argument](#-S2CChestReference-Argument)
     - [S2CChestReference.Note](#-S2CChestReference-Note)
     - [S2CChestReference.ReturnValue](#-S2CChestReference-ReturnValue)
     - [S2CChestReference.ReturnValue.Simple](#-S2CChestReference-ReturnValue-Simple)
     - [S2CChestReference.ReturnValue.Standard](#-S2CChestReference-ReturnValue-Standard)
-    - [S2CPlayerCurrency](#-S2CPlayerCurrency)
-    - [S2CPlayerCurrency.TicketBundle](#-S2CPlayerCurrency-TicketBundle)
-    - [S2CPlayerPermissions](#-S2CPlayerPermissions)
     - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
   
     - [S2CChestReference.Value](#-S2CChestReference-Value)
@@ -34,6 +35,7 @@
   
 - [clientbound_server.proto](#clientbound_server-proto)
     - [S2CHandshakeResponse](#-S2CHandshakeResponse)
+    - [S2CHandshakeResponse.Success](#-S2CHandshakeResponse-Success)
     - [S2CHello](#-S2CHello)
     - [S2CServerBooster](#-S2CServerBooster)
     - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
@@ -74,6 +76,78 @@
 <p align="right"><a href="#top">Top</a></p>
 
 ## clientbound_player.proto
+
+
+
+<a name="-PlayerCurrency"></a>
+
+### PlayerCurrency
+Represents the player&#39;s currency information.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| tokens | [int32](#int32) |  | The amount of tokens the player has. |
+| tickets | [int32](#int32) |  | The amount of tickets the player has. |
+| ticket_bundles | [PlayerCurrency.TicketBundle](#PlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
+| sparks | [int32](#int32) |  | The amount of sparks the player has. |
+
+
+
+
+
+
+<a name="-PlayerCurrency-TicketBundle"></a>
+
+### PlayerCurrency.TicketBundle
+Represents an unclaimed ticket bundle.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| event_name | [string](#string) |  | The name of the event the bundle is from. |
+| prize_name | [string](#string) |  | The name of the prize the bundle is for. |
+| ticket_amount | [int32](#int32) |  | The amount of tickets in the bundle. |
+
+
+
+
+
+
+<a name="-PlayerInfo"></a>
+
+### PlayerInfo
+Represents general information about the player.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| currency | [PlayerCurrency](#PlayerCurrency) |  | The player&#39;s currency information. |
+| permissions | [PlayerPermissions](#PlayerPermissions) |  | The player&#39;s permissions. |
+
+
+
+
+
+
+<a name="-PlayerPermissions"></a>
+
+### PlayerPermissions
+Represents the player&#39;s permissions, admins will have all permissions set to their highest level.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
+| vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
+| qa | [int32](#int32) |  | The QA rank level of the player. (QA) |
+| youtuber | [int32](#int32) |  | The YouTube rank level of the player. (YouTube) |
+| support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
+| moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
+| admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
+
+
+
 
 
 
@@ -174,62 +248,6 @@ A standard return value, which contains the value and descriptions fields.
 | ----- | ---- | ----- | ----------- |
 | value_type | [S2CChestReference.Value](#S2CChestReference-Value) |  | The value type of the return value. |
 | descriptions | [string](#string) | repeated | The description of the return value as a list of serialized components in JSON format. |
-
-
-
-
-
-
-<a name="-S2CPlayerCurrency"></a>
-
-### S2CPlayerCurrency
-Sent when the player joins the server.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| tokens | [int32](#int32) |  | The amount of tokens the player has. |
-| tickets | [int32](#int32) |  | The amount of tickets the player has. |
-| ticket_bundles | [S2CPlayerCurrency.TicketBundle](#S2CPlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
-| sparks | [int32](#int32) |  | The amount of sparks the player has. |
-
-
-
-
-
-
-<a name="-S2CPlayerCurrency-TicketBundle"></a>
-
-### S2CPlayerCurrency.TicketBundle
-Represents an unclaimed ticket bundle.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| event_name | [string](#string) |  | The name of the event the bundle is from. |
-| prize_name | [string](#string) |  | The name of the prize the bundle is for. |
-| ticket_amount | [int32](#int32) |  | The amount of tickets in the bundle. |
-
-
-
-
-
-
-<a name="-S2CPlayerPermissions"></a>
-
-### S2CPlayerPermissions
-Sent when the player joins the server, admins will have all permissions set to their highest level.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
-| vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
-| qa | [int32](#int32) |  | The QA rank level of the player. (QA) |
-| youtuber | [int32](#int32) |  | The YouTube rank level of the player. (YouTube) |
-| support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
-| moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
-| admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
 
 
 
@@ -544,7 +562,23 @@ Sent as a response to a C2SHandshakeRequest message.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | error | [S2CHandshakeResponse.Error](#S2CHandshakeResponse-Error) |  | The error that occurred, if any. |
-| server_info | [ServerInfo](#ServerInfo) |  | The server info, if the connection was successful. |
+| success | [S2CHandshakeResponse.Success](#S2CHandshakeResponse-Success) |  | The server and player info, if the connection was successful. |
+
+
+
+
+
+
+<a name="-S2CHandshakeResponse-Success"></a>
+
+### S2CHandshakeResponse.Success
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| server_info | [ServerInfo](#ServerInfo) |  | The server info. |
+| player_info | [PlayerInfo](#PlayerInfo) |  | The player&#39;s info. |
 
 
 

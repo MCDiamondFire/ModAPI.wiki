@@ -3,58 +3,69 @@
 
 ## Table of Contents
 
-- [clientbound_player.proto](#clientbound_player-proto)
-    - [PlayerCurrency](#-PlayerCurrency)
-    - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
-    - [PlayerInfo](#-PlayerInfo)
-    - [PlayerPermissions](#-PlayerPermissions)
+- [clientbound/clientbound_player.proto](#clientbound_clientbound_player-proto)
     - [S2CChestReference](#-S2CChestReference)
-    - [S2CChestReference.Argument](#-S2CChestReference-Argument)
-    - [S2CChestReference.Note](#-S2CChestReference-Note)
-    - [S2CChestReference.ReturnValue](#-S2CChestReference-ReturnValue)
-    - [S2CChestReference.ReturnValue.Simple](#-S2CChestReference-ReturnValue-Simple)
-    - [S2CChestReference.ReturnValue.Standard](#-S2CChestReference-ReturnValue-Standard)
     - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
   
-    - [S2CChestReference.Value](#-S2CChestReference-Value)
-  
-- [clientbound_plot.proto](#clientbound_plot-proto)
-    - [CodeLineStarter](#-CodeLineStarter)
+- [clientbound/clientbound_plot.proto](#clientbound_clientbound_plot-proto)
     - [S2CCodeOperationResult](#-S2CCodeOperationResult)
     - [S2CMultiCodeOperationsResult](#-S2CMultiCodeOperationsResult)
     - [S2CPlotInfo](#-S2CPlotInfo)
     - [S2CPlotInfo.PlotPlayer](#-S2CPlotInfo-PlotPlayer)
-    - [S2CPlotInfo.Region](#-S2CPlotInfo-Region)
     - [S2CPlotLineStarterUpdate](#-S2CPlotLineStarterUpdate)
     - [S2CPlotLineStarters](#-S2CPlotLineStarters)
     - [S2CPlotProfiling](#-S2CPlotProfiling)
   
     - [S2CCodeOperationResult.Error](#-S2CCodeOperationResult-Error)
-    - [S2CPlotInfo.PlotTag](#-S2CPlotInfo-PlotTag)
     - [S2CPlotLineStarterUpdate.Action](#-S2CPlotLineStarterUpdate-Action)
   
-- [clientbound_server.proto](#clientbound_server-proto)
+- [clientbound/clientbound_server.proto](#clientbound_clientbound_server-proto)
     - [S2CHandshakeResponse](#-S2CHandshakeResponse)
     - [S2CHandshakeResponse.Success](#-S2CHandshakeResponse-Success)
     - [S2CHello](#-S2CHello)
     - [S2CServerBooster](#-S2CServerBooster)
     - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
-    - [ServerInfo](#-ServerInfo)
   
     - [S2CHandshakeResponse.Error](#-S2CHandshakeResponse-Error)
+  
+- [common/common_code.proto](#common_common_code-proto)
+    - [ChestReference](#-ChestReference)
+    - [ChestReference.Argument](#-ChestReference-Argument)
+    - [ChestReference.Note](#-ChestReference-Note)
+    - [ChestReference.ReturnValue](#-ChestReference-ReturnValue)
+    - [ChestReference.ReturnValue.Simple](#-ChestReference-ReturnValue-Simple)
+    - [ChestReference.ReturnValue.Standard](#-ChestReference-ReturnValue-Standard)
+  
+    - [ChestReference.Value](#-ChestReference-Value)
+  
+- [common/common_player.proto](#common_common_player-proto)
+    - [PlayerCurrency](#-PlayerCurrency)
+    - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
+    - [PlayerInfo](#-PlayerInfo)
+    - [PlayerPermissions](#-PlayerPermissions)
+  
+- [common/common_plot.proto](#common_common_plot-proto)
+    - [CodeLineStarter](#-CodeLineStarter)
+    - [Region](#-Region)
+  
+    - [PlotTag](#-PlotTag)
+  
+- [common/common_server.proto](#common_common_server-proto)
+    - [ServerInfo](#-ServerInfo)
+  
     - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
   
-- [data_type.proto](#data_type-proto)
+- [common/data_type.proto](#common_data_type-proto)
     - [Template](#-Template)
     - [WorldLocation](#-WorldLocation)
   
     - [LineStarterBlock](#-LineStarterBlock)
     - [PlayerMode](#-PlayerMode)
   
-- [serverbound_player.proto](#serverbound_player-proto)
+- [serverbound/serverbound_player.proto](#serverbound_serverbound_player-proto)
     - [C2SPlayerTeleport](#-C2SPlayerTeleport)
   
-- [serverbound_plot.proto](#serverbound_plot-proto)
+- [serverbound/serverbound_plot.proto](#serverbound_serverbound_plot-proto)
     - [C2SCodeOperation](#-C2SCodeOperation)
     - [C2SMultiCodeOperations](#-C2SMultiCodeOperations)
     - [DeleteByBlockOperation](#-DeleteByBlockOperation)
@@ -65,189 +76,29 @@
     - [ReplaceByBlockOperation](#-ReplaceByBlockOperation)
     - [ReplaceByLocationOperation](#-ReplaceByLocationOperation)
   
-- [serverbound_server.proto](#serverbound_server-proto)
+- [serverbound/serverbound_server.proto](#serverbound_serverbound_server-proto)
     - [C2SHandshakeRequest](#-C2SHandshakeRequest)
   
 - [Scalar Value Types](#scalar-value-types)
 
 
 
-<a name="clientbound_player-proto"></a>
+<a name="clientbound_clientbound_player-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## clientbound_player.proto
-
-
-
-<a name="-PlayerCurrency"></a>
-
-### PlayerCurrency
-Represents the player&#39;s currency information.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| tokens | [int32](#int32) |  | The amount of tokens the player has. |
-| tickets | [int32](#int32) |  | The amount of tickets the player has. |
-| ticket_bundles | [PlayerCurrency.TicketBundle](#PlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
-| sparks | [int32](#int32) |  | The amount of sparks the player has. |
-
-
-
-
-
-
-<a name="-PlayerCurrency-TicketBundle"></a>
-
-### PlayerCurrency.TicketBundle
-Represents an unclaimed ticket bundle.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| event_name | [string](#string) |  | The name of the event the bundle is from. |
-| prize_name | [string](#string) |  | The name of the prize the bundle is for. |
-| ticket_amount | [int32](#int32) |  | The amount of tickets in the bundle. |
-
-
-
-
-
-
-<a name="-PlayerInfo"></a>
-
-### PlayerInfo
-Represents general information about the player.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| currency | [PlayerCurrency](#PlayerCurrency) |  | The player&#39;s currency information. |
-| permissions | [PlayerPermissions](#PlayerPermissions) |  | The player&#39;s permissions. |
-
-
-
-
-
-
-<a name="-PlayerPermissions"></a>
-
-### PlayerPermissions
-Represents the player&#39;s permissions, admins will have all permissions set to their highest level.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
-| vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
-| qa | [int32](#int32) |  | The QA rank level of the player. (QA) |
-| youtuber | [int32](#int32) |  | The YouTube rank level of the player. (YouTube) |
-| support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
-| moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
-| admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
-
-
-
+## clientbound/clientbound_player.proto
 
 
 
 <a name="-S2CChestReference"></a>
 
 ### S2CChestReference
-Represents a reference to an action and its arguments,
-sent when the player opens a code chest and bundled in other messages.
+Sent when the player opens a code chest.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| material | [string](#string) |  | The material of the action icon as a namespaced key (e.g. &#34;minecraft:book&#34;). |
-| name | [string](#string) |  | The name of the action as a serialized component in JSON format. |
-| description | [string](#string) | repeated | The description of the action icon as a list of serialized components in JSON format. |
-| additional_info | [S2CChestReference.Note](#S2CChestReference-Note) | repeated | The additional info field of the action icon as a list of serialized components in JSON format. |
-| tags | [int32](#int32) |  | The amount of tags the action has. |
-| arguments | [S2CChestReference.Argument](#S2CChestReference-Argument) | repeated | The arguments for the chest. |
-| return_values | [S2CChestReference.ReturnValue](#S2CChestReference-ReturnValue) | repeated | The return values of the action. |
-
-
-
-
-
-
-<a name="-S2CChestReference-Argument"></a>
-
-### S2CChestReference.Argument
-Represents an argument for the chest.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| type | [S2CChestReference.Value](#S2CChestReference-Value) |  | The type of the argument. |
-| plural | [bool](#bool) |  | Whether the argument is plural. |
-| optional | [bool](#bool) |  | Whether the argument is optional. |
-| description | [string](#string) | repeated | The description of the argument as a list of serialized components in JSON format. |
-| notes | [S2CChestReference.Note](#S2CChestReference-Note) | repeated | Notes for the argument. |
-
-
-
-
-
-
-<a name="-S2CChestReference-Note"></a>
-
-### S2CChestReference.Note
-Represents a note in the notes field of an action icon.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| note | [string](#string) | repeated | The note as a list of serialized components in JSON format. |
-
-
-
-
-
-
-<a name="-S2CChestReference-ReturnValue"></a>
-
-### S2CChestReference.ReturnValue
-Represents a return value of an action.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| standard_value | [S2CChestReference.ReturnValue.Standard](#S2CChestReference-ReturnValue-Standard) |  | A standard return value. |
-| simple_value | [S2CChestReference.ReturnValue.Simple](#S2CChestReference-ReturnValue-Simple) |  | A simple return value. |
-
-
-
-
-
-
-<a name="-S2CChestReference-ReturnValue-Simple"></a>
-
-### S2CChestReference.ReturnValue.Simple
-A simple return value, which only contains a text field.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| text | [string](#string) |  | The text of the return value as a serialized component in JSON format. |
-
-
-
-
-
-
-<a name="-S2CChestReference-ReturnValue-Standard"></a>
-
-### S2CChestReference.ReturnValue.Standard
-A standard return value, which contains the value and descriptions fields.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| value_type | [S2CChestReference.Value](#S2CChestReference-Value) |  | The value type of the return value. |
-| descriptions | [string](#string) | repeated | The description of the return value as a list of serialized components in JSON format. |
+| reference | [ChestReference](#ChestReference) |  | The action reference. |
 
 
 
@@ -270,37 +121,6 @@ Sent when the player switches modes.
 
  
 
-
-<a name="-S2CChestReference-Value"></a>
-
-### S2CChestReference.Value
-Represents a value type.
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| ANY_TYPE | 0 | Any value. |
-| VARIABLE | 1 | Variable. |
-| NUMBER | 2 | Number. |
-| TEXT | 3 | String. |
-| COMPONENT | 4 | Styled text. |
-| LOCATION | 5 | Location. |
-| VECTOR | 6 | Vector. |
-| LIST | 7 | List. |
-| DICT | 8 | Dictionary. |
-| POTION | 9 | Potion effect. |
-| PARTICLE | 10 | Particle effect. |
-| SOUND | 11 | Sound. |
-| SPAWN_EGG | 12 | Spawn egg. |
-| PROJECTILE | 13 | Projectile. |
-| VEHICLE | 14 | Vehicle. |
-| ENTITY_TYPE | 15 | Entity type. |
-| BLOCK | 16 | Block. |
-| BLOCK_TAG | 17 | Block tag. |
-| ITEM | 18 | Item. |
-| BYTE | 19 | Byte. |
-| NONE | 20 | None. |
-
-
  
 
  
@@ -309,26 +129,10 @@ Represents a value type.
 
 
 
-<a name="clientbound_plot-proto"></a>
+<a name="clientbound_clientbound_plot-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## clientbound_plot.proto
-
-
-
-<a name="-CodeLineStarter"></a>
-
-### CodeLineStarter
-Represents a code line starter in the plot.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location of the line starter. |
-| chest | [S2CChestReference](#S2CChestReference) | optional | The action reference. |
-
-
-
+## clientbound/clientbound_plot.proto
 
 
 
@@ -379,13 +183,13 @@ Sent when the player joins a plot.
 | owner_name | [string](#string) |  | The name of the owner of the plot. |
 | owner_uuid | [string](#string) |  | The UUID of the owner of the plot (36 characters including dashes). |
 | plot_size | [int32](#int32) |  | The size of the plot (1 = Basic, 2 = Large, 3 = Massive, 4 = Mega). |
-| build_region | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The build region of the plot. |
-| code_region | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The code region of the plot. |
-| spawn_pos | [S2CPlotInfo.Region](#S2CPlotInfo-Region) |  | The spawn location of the plot. |
+| build_region | [Region](#Region) |  | The build region of the plot. |
+| code_region | [Region](#Region) |  | The code region of the plot. |
+| spawn_pos | [Region](#Region) |  | The spawn location of the plot. |
 | is_owner | [bool](#bool) |  | Whether the player is the owner of the plot. |
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot, is an administrator, or is the support member in a session. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot, is an administrator, or is the support member in a session. |
-| tags | [S2CPlotInfo.PlotTag](#S2CPlotInfo-PlotTag) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
+| tags | [PlotTag](#PlotTag) | repeated | The tags of this plot (e.g. &#34;adventure&#34;, &#34;combat&#34;, ...). |
 | handle | [string](#string) |  | The handle of the plot, or empty if none is set. |
 | players | [S2CPlotInfo.PlotPlayer](#S2CPlotInfo-PlotPlayer) | repeated | The players currently on the plot. |
 
@@ -408,22 +212,6 @@ Represents a player in a plot.
 | is_developer | [bool](#bool) |  | Whether the player has developer permissions on the plot. |
 | is_builder | [bool](#bool) |  | Whether the player has builder permissions on the plot. |
 | mode | [PlayerMode](#PlayerMode) |  | The mode the player is in. |
-
-
-
-
-
-
-<a name="-S2CPlotInfo-Region"></a>
-
-### S2CPlotInfo.Region
-Represents a cuboid region in the world.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| min | [WorldLocation](#WorldLocation) |  | The minimum corner of the region. |
-| max | [WorldLocation](#WorldLocation) |  | The maximum corner of the region. |
 
 
 
@@ -504,29 +292,6 @@ Represents an error that occurred while performing a code operation.
 
 
 
-<a name="-S2CPlotInfo-PlotTag"></a>
-
-### S2CPlotInfo.PlotTag
-Represents a tag, also known as a category, a plot can have.
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| ARCADE | 0 | One or multiple fast and fun minigames! |
-| VERSUS | 1 | Compete with other players! |
-| COMBAT | 2 | Fight your enemies! |
-| PARKOUR | 3 | Prove your platforming skills! |
-| ADVENTURE | 4 | Games with many places to explore! |
-| ROLEPLAY | 5 | Become part of an immersive setting or story! |
-| STRATEGY | 6 | Plan your next moves to be victorious! |
-| PUZZLE | 7 | Put your mind to the test! |
-| TRIVIA | 8 | Try to guess the correct answers! |
-| RESOURCES | 9 | Games where you collect resources to advance! |
-| ELIMINATION | 10 | Be the last one standing! |
-| CREATION | 11 | Games in which you can express your creativity! |
-| MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
-
-
-
 <a name="-S2CPlotLineStarterUpdate-Action"></a>
 
 ### S2CPlotLineStarterUpdate.Action
@@ -546,10 +311,10 @@ Represents an action performed on a line starter.
 
 
 
-<a name="clientbound_server-proto"></a>
+<a name="clientbound_clientbound_server-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## clientbound_server.proto
+## clientbound/clientbound_server.proto
 
 
 
@@ -629,6 +394,345 @@ Represents an active booster.
 
 
 
+ 
+
+
+<a name="-S2CHandshakeResponse-Error"></a>
+
+### S2CHandshakeResponse.Error
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| NONE | 0 | No error, the connection was successful. |
+| INVALID_PROTOCOL | 1 | The given protocol version is invalid. |
+| INCOMPATIBLE_PROTOCOL | 2 | The given protocol version is incompatible with the server. |
+| ALREADY_CONNECTED | 3 | The player is already connected. |
+
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="common_common_code-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## common/common_code.proto
+
+
+
+<a name="-ChestReference"></a>
+
+### ChestReference
+Represents a reference to an action and its arguments,
+sent when the player opens a code chest and bundled in other messages.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| material | [string](#string) |  | The material of the action icon as a namespaced key (e.g. &#34;minecraft:book&#34;). |
+| name | [string](#string) |  | The name of the action as a serialized component in JSON format. |
+| description | [string](#string) | repeated | The description of the action icon as a list of serialized components in JSON format. |
+| additional_info | [ChestReference.Note](#ChestReference-Note) | repeated | The additional info field of the action icon as a list of serialized components in JSON format. |
+| tags | [int32](#int32) |  | The amount of tags the action has. |
+| arguments | [ChestReference.Argument](#ChestReference-Argument) | repeated | The arguments for the chest. |
+| return_values | [ChestReference.ReturnValue](#ChestReference-ReturnValue) | repeated | The return values of the action. |
+
+
+
+
+
+
+<a name="-ChestReference-Argument"></a>
+
+### ChestReference.Argument
+Represents an argument for the chest.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| type | [ChestReference.Value](#ChestReference-Value) |  | The type of the argument. |
+| plural | [bool](#bool) |  | Whether the argument is plural. |
+| optional | [bool](#bool) |  | Whether the argument is optional. |
+| description | [string](#string) | repeated | The description of the argument as a list of serialized components in JSON format. |
+| notes | [ChestReference.Note](#ChestReference-Note) | repeated | Notes for the argument. |
+
+
+
+
+
+
+<a name="-ChestReference-Note"></a>
+
+### ChestReference.Note
+Represents a note in the notes field of an action icon.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| note | [string](#string) | repeated | The note as a list of serialized components in JSON format. |
+
+
+
+
+
+
+<a name="-ChestReference-ReturnValue"></a>
+
+### ChestReference.ReturnValue
+Represents a return value of an action.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| standard_value | [ChestReference.ReturnValue.Standard](#ChestReference-ReturnValue-Standard) |  | A standard return value. |
+| simple_value | [ChestReference.ReturnValue.Simple](#ChestReference-ReturnValue-Simple) |  | A simple return value. |
+
+
+
+
+
+
+<a name="-ChestReference-ReturnValue-Simple"></a>
+
+### ChestReference.ReturnValue.Simple
+A simple return value, which only contains a text field.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| text | [string](#string) |  | The text of the return value as a serialized component in JSON format. |
+
+
+
+
+
+
+<a name="-ChestReference-ReturnValue-Standard"></a>
+
+### ChestReference.ReturnValue.Standard
+A standard return value, which contains the value and descriptions fields.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| value_type | [ChestReference.Value](#ChestReference-Value) |  | The value type of the return value. |
+| descriptions | [string](#string) | repeated | The description of the return value as a list of serialized components in JSON format. |
+
+
+
+
+
+ 
+
+
+<a name="-ChestReference-Value"></a>
+
+### ChestReference.Value
+Represents a value type.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ANY_TYPE | 0 | Any value. |
+| VARIABLE | 1 | Variable. |
+| NUMBER | 2 | Number. |
+| TEXT | 3 | String. |
+| COMPONENT | 4 | Styled text. |
+| LOCATION | 5 | Location. |
+| VECTOR | 6 | Vector. |
+| LIST | 7 | List. |
+| DICT | 8 | Dictionary. |
+| POTION | 9 | Potion effect. |
+| PARTICLE | 10 | Particle effect. |
+| SOUND | 11 | Sound. |
+| SPAWN_EGG | 12 | Spawn egg. |
+| PROJECTILE | 13 | Projectile. |
+| VEHICLE | 14 | Vehicle. |
+| ENTITY_TYPE | 15 | Entity type. |
+| BLOCK | 16 | Block. |
+| BLOCK_TAG | 17 | Block tag. |
+| ITEM | 18 | Item. |
+| BYTE | 19 | Byte. |
+| NONE | 20 | None. |
+
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="common_common_player-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## common/common_player.proto
+
+
+
+<a name="-PlayerCurrency"></a>
+
+### PlayerCurrency
+Represents the player&#39;s currency information.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| tokens | [int32](#int32) |  | The amount of tokens the player has. |
+| tickets | [int32](#int32) |  | The amount of tickets the player has. |
+| ticket_bundles | [PlayerCurrency.TicketBundle](#PlayerCurrency-TicketBundle) | repeated | The unclaimed ticket bundles the player has. |
+| sparks | [int32](#int32) |  | The amount of sparks the player has. |
+
+
+
+
+
+
+<a name="-PlayerCurrency-TicketBundle"></a>
+
+### PlayerCurrency.TicketBundle
+Represents an unclaimed ticket bundle.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| event_name | [string](#string) |  | The name of the event the bundle is from. |
+| prize_name | [string](#string) |  | The name of the prize the bundle is for. |
+| ticket_amount | [int32](#int32) |  | The amount of tickets in the bundle. |
+
+
+
+
+
+
+<a name="-PlayerInfo"></a>
+
+### PlayerInfo
+Represents general information about the player.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| currency | [PlayerCurrency](#PlayerCurrency) |  | The player&#39;s currency information. |
+| permissions | [PlayerPermissions](#PlayerPermissions) |  | The player&#39;s permissions. |
+
+
+
+
+
+
+<a name="-PlayerPermissions"></a>
+
+### PlayerPermissions
+Represents the player&#39;s permissions, admins will have all permissions set to their highest level.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| donor | [int32](#int32) |  | The donor rank level of the player. (Noble, Emperor, Mythic, Overlord) |
+| vip | [int32](#int32) |  | The VIP rank level of the player. (VIP) |
+| qa | [int32](#int32) |  | The QA rank level of the player. (QA) |
+| youtuber | [int32](#int32) |  | The YouTube rank level of the player. (YouTube) |
+| support | [int32](#int32) |  | The support rank level of the player. (JrHelper, Helper, SrHelper) |
+| moderation | [int32](#int32) |  | The mod rank level of the player. (JrMod, Mod, SrMod) |
+| admin | [int32](#int32) |  | The admin rank level of the player. (Dev, Admin, Owner) |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="common_common_plot-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## common/common_plot.proto
+
+
+
+<a name="-CodeLineStarter"></a>
+
+### CodeLineStarter
+Represents a code line starter in the plot.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| location | [WorldLocation](#WorldLocation) |  | The location of the line starter. |
+| chest | [ChestReference](#ChestReference) | optional | The action reference. |
+
+
+
+
+
+
+<a name="-Region"></a>
+
+### Region
+Represents a cuboid region in the world.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| min | [WorldLocation](#WorldLocation) |  | The minimum corner of the region. |
+| max | [WorldLocation](#WorldLocation) |  | The maximum corner of the region. |
+
+
+
+
+
+ 
+
+
+<a name="-PlotTag"></a>
+
+### PlotTag
+Represents a tag, also known as a category, a plot can have.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| ARCADE | 0 | One or multiple fast and fun minigames! |
+| VERSUS | 1 | Compete with other players! |
+| COMBAT | 2 | Fight your enemies! |
+| PARKOUR | 3 | Prove your platforming skills! |
+| ADVENTURE | 4 | Games with many places to explore! |
+| ROLEPLAY | 5 | Become part of an immersive setting or story! |
+| STRATEGY | 6 | Plan your next moves to be victorious! |
+| PUZZLE | 7 | Put your mind to the test! |
+| TRIVIA | 8 | Try to guess the correct answers! |
+| RESOURCES | 9 | Games where you collect resources to advance! |
+| ELIMINATION | 10 | Be the last one standing! |
+| CREATION | 11 | Games in which you can express your creativity! |
+| MISCELLANEOUS | 12 | Plots that don&#39;t really fit the other categories! |
+
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="common_common_server-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## common/common_server.proto
+
+
 
 <a name="-ServerInfo"></a>
 
@@ -648,20 +752,6 @@ Represents information about the server.
 
 
  
-
-
-<a name="-S2CHandshakeResponse-Error"></a>
-
-### S2CHandshakeResponse.Error
-
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| NONE | 0 | No error, the connection was successful. |
-| INVALID_PROTOCOL | 1 | The given protocol version is invalid. |
-| INCOMPATIBLE_PROTOCOL | 2 | The given protocol version is incompatible with the server. |
-| ALREADY_CONNECTED | 3 | The player is already connected. |
-
 
 
 <a name="-ServerInfo-DFServerType"></a>
@@ -688,10 +778,10 @@ Represents a server type.
 
 
 
-<a name="data_type-proto"></a>
+<a name="common_data_type-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## data_type.proto
+## common/data_type.proto
 
 
 
@@ -749,8 +839,6 @@ Represents a line starter type.
 
 ### PlayerMode
 Represents a player&#39;s mode.
-Warning: IDs for vanish, idle, and verify will change in an upcoming refactor, the IDs here post-refactor.
-I hope this only releases after the refactor.
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
@@ -771,10 +859,10 @@ I hope this only releases after the refactor.
 
 
 
-<a name="serverbound_player-proto"></a>
+<a name="serverbound_serverbound_player-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## serverbound_player.proto
+## serverbound/serverbound_player.proto
 
 
 
@@ -803,10 +891,10 @@ the player must be building or coding, and the location will be clamped to the p
 
 
 
-<a name="serverbound_plot-proto"></a>
+<a name="serverbound_serverbound_plot-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## serverbound_plot.proto
+## serverbound/serverbound_plot.proto
 
 
 
@@ -987,10 +1075,10 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 
 
-<a name="serverbound_server-proto"></a>
+<a name="serverbound_serverbound_server-proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## serverbound_server.proto
+## serverbound/serverbound_server.proto
 
 
 
@@ -999,7 +1087,7 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 ### C2SHandshakeRequest
 Notifies the server you are interested in receiving ModAPI messages.
 This must be sent before any ModAPI messages are sent by the client.
-A S2CConnectionResult message will be sent in response.
+A S2CHandshakeResponse message will be sent in response.
 
 
 | Field | Type | Label | Description |

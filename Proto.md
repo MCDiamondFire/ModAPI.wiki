@@ -300,7 +300,8 @@ Represents an action performed on a line starter.
 | Name | Number | Description |
 | ---- | ------ | ----------- |
 | ADD | 0 | A line starter was added. |
-| REMOVE | 1 | A line starter was removed. |
+| CHANGE | 1 | A line starter was changed. |
+| REMOVE | 2 | A line starter was removed. |
 
 
  
@@ -438,9 +439,11 @@ sent when the player opens a code chest and bundled in other messages.
 | name | [string](#string) |  | The name of the action as a serialized component in JSON format. |
 | description | [string](#string) | repeated | The description of the action icon as a list of serialized components in JSON format. |
 | additional_info | [ChestReference.Note](#ChestReference-Note) | repeated | The additional info field of the action icon as a list of serialized components in JSON format. |
-| tags | [int32](#int32) |  | The amount of tags the action has. |
-| arguments | [ChestReference.Argument](#ChestReference-Argument) | repeated | The arguments for the chest. |
-| return_values | [ChestReference.ReturnValue](#ChestReference-ReturnValue) | repeated | The return values of the action. |
+| tags | [int32](#int32) | optional | The amount of tags the action has, only for actions. |
+| arguments | [ChestReference.Argument](#ChestReference-Argument) | repeated | The arguments for the chest, only for actions. |
+| return_values | [ChestReference.ReturnValue](#ChestReference-ReturnValue) | repeated | The return values of the action, only for actions. |
+| cancellable | [bool](#bool) | optional | Whether the action is cancellable, only for events. |
+| cancelled_automatically | [bool](#bool) | optional | Whether the event is cancelled by default, only for events. |
 
 
 

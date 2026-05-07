@@ -56,8 +56,8 @@
     - [ServerInfo.DFServerType](#-ServerInfo-DFServerType)
   
 - [common/data_type.proto](#common_data_type-proto)
+    - [APILocation](#-APILocation)
     - [Template](#-Template)
-    - [WorldLocation](#-WorldLocation)
   
     - [LineStarterBlock](#-LineStarterBlock)
     - [PlayerMode](#-PlayerMode)
@@ -674,7 +674,7 @@ Represents a code line starter in the plot.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location of the line starter. |
+| location | [APILocation](#APILocation) |  | The location of the line starter. |
 | chest | [ChestReference](#ChestReference) | optional | The action reference. |
 
 
@@ -690,8 +690,8 @@ Represents a cuboid region in the world.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| min | [WorldLocation](#WorldLocation) |  | The minimum corner of the region. |
-| max | [WorldLocation](#WorldLocation) |  | The maximum corner of the region. |
+| min | [APILocation](#APILocation) |  | The minimum corner of the region. |
+| max | [APILocation](#APILocation) |  | The maximum corner of the region. |
 
 
 
@@ -788,25 +788,9 @@ Represents a server type.
 
 
 
-<a name="-Template"></a>
+<a name="-APILocation"></a>
 
-### Template
-Represents a code template.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| json | [string](#string) |  | The template JSON string. |
-| data | [string](#string) |  | The template code data. |
-
-
-
-
-
-
-<a name="-WorldLocation"></a>
-
-### WorldLocation
+### APILocation
 Represents a location.
 
 
@@ -817,6 +801,22 @@ Represents a location.
 | z | [double](#double) |  | The Z coordinate. |
 | pitch | [float](#float) |  | The pitch. |
 | yaw | [float](#float) |  | The yaw. |
+
+
+
+
+
+
+<a name="-Template"></a>
+
+### Template
+Represents a code template.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| json | [string](#string) |  | The template JSON string. |
+| data | [string](#string) |  | The template code data. |
 
 
 
@@ -878,7 +878,7 @@ the player must be building or coding, and the location will be clamped to the p
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location to teleport to. |
+| location | [APILocation](#APILocation) |  | The location to teleport to. |
 
 
 
@@ -967,7 +967,7 @@ and the location being a valid line starter.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location of the code block to delete. |
+| location | [APILocation](#APILocation) |  | The location of the code block to delete. |
 
 
 
@@ -1004,7 +1004,7 @@ and the location being a valid line starter.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location of the code block to get the template for. |
+| location | [APILocation](#APILocation) |  | The location of the code block to get the template for. |
 
 
 
@@ -1022,7 +1022,7 @@ and that the template will not override any blocks nor exit the plot bounds.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location to place the template at. |
+| location | [APILocation](#APILocation) |  | The location to place the template at. |
 | template | [Template](#Template) |  | The template to place. |
 
 
@@ -1061,7 +1061,7 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| location | [WorldLocation](#WorldLocation) |  | The location of the code block to replace. |
+| location | [APILocation](#APILocation) |  | The location of the code block to replace. |
 | template | [Template](#Template) |  | The template to replace the code block with. |
 
 

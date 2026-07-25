@@ -23,6 +23,7 @@
     - [S2CHandshakeResponse](#-S2CHandshakeResponse)
     - [S2CHandshakeResponse.Success](#-S2CHandshakeResponse-Success)
     - [S2CHello](#-S2CHello)
+    - [S2CPlayerInfo](#-S2CPlayerInfo)
     - [S2CServerBooster](#-S2CServerBooster)
     - [S2CServerBooster.ActiveBooster](#-S2CServerBooster-ActiveBooster)
   
@@ -41,7 +42,6 @@
 - [common/common_player.proto](#common_common_player-proto)
     - [PlayerCurrency](#-PlayerCurrency)
     - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
-    - [PlayerInfo](#-PlayerInfo)
     - [PlayerPermissions](#-PlayerPermissions)
   
 - [common/common_plot.proto](#common_common_plot-proto)
@@ -344,7 +344,6 @@ Sent as a response to a C2SHandshakeRequest message.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | server_info | [ServerInfo](#ServerInfo) |  | The server info. |
-| player_info | [PlayerInfo](#PlayerInfo) |  | The player&#39;s info. |
 
 
 
@@ -355,6 +354,22 @@ Sent as a response to a C2SHandshakeRequest message.
 
 ### S2CHello
 Sent by the server when the player connects to it, respond with C2SHandshakeRequest.
+
+
+
+
+
+
+<a name="-S2CPlayerInfo"></a>
+
+### S2CPlayerInfo
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| currency | [PlayerCurrency](#PlayerCurrency) |  | The player&#39;s currency information. |
+| permissions | [PlayerPermissions](#PlayerPermissions) |  | The player&#39;s permissions. |
 
 
 
@@ -607,22 +622,6 @@ Represents an unclaimed ticket bundle.
 | event_name | [string](#string) |  | The name of the event the bundle is from. |
 | prize_name | [string](#string) |  | The name of the prize the bundle is for. |
 | ticket_amount | [int32](#int32) |  | The amount of tickets in the bundle. |
-
-
-
-
-
-
-<a name="-PlayerInfo"></a>
-
-### PlayerInfo
-Represents general information about the player.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| currency | [PlayerCurrency](#PlayerCurrency) |  | The player&#39;s currency information. |
-| permissions | [PlayerPermissions](#PlayerPermissions) |  | The player&#39;s permissions. |
 
 
 

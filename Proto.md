@@ -62,6 +62,7 @@
     - [PlayerMode](#-PlayerMode)
   
 - [serverbound/serverbound_player.proto](#serverbound_serverbound_player-proto)
+    - [C2SPlayerMode](#-C2SPlayerMode)
     - [C2SPlayerTeleport](#-C2SPlayerTeleport)
   
 - [serverbound/serverbound_plot.proto](#serverbound_serverbound_plot-proto)
@@ -857,6 +858,22 @@ Represents a player&#39;s mode.
 <p align="right"><a href="#top">Top</a></p>
 
 ## serverbound/serverbound_player.proto
+
+
+
+<a name="-C2SPlayerMode"></a>
+
+### C2SPlayerMode
+Switches a player&#39;s mode,
+the player must have the permission to do so.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| mode | [PlayerMode](#PlayerMode) |  |  |
+
+
+
 
 
 

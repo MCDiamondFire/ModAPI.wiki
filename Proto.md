@@ -444,6 +444,7 @@ Display text is serialized as Minecraft components.
 | ----- | ---- | ----- | ----------- |
 | material | [string](#string) |  |  |
 | name | [string](#string) |  |  |
+| sign_name | [string](#string) |  |  |
 | description | [string](#string) | repeated |  |
 | additional_info | [ChestReference.Note](#ChestReference-Note) | repeated |  |
 | tags | [int32](#int32) | optional |  |
@@ -667,6 +668,8 @@ Represents a code line starter in the plot.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | location | [APILocation](#APILocation) |  |  |
+| type | [LineStarterBlock](#LineStarterBlock) |  |  |
+| line_length | [int32](#int32) |  |  |
 | chest | [ChestReference](#ChestReference) | optional |  |
 
 

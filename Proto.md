@@ -4,7 +4,7 @@
 ## Table of Contents
 
 - [clientbound/clientbound_player.proto](#clientbound_clientbound_player-proto)
-    - [S2CChestReference](#-S2CChestReference)
+    - [S2CActionReference](#-S2CActionReference)
     - [S2CPlayerSwitchMode](#-S2CPlayerSwitchMode)
   
 - [clientbound/clientbound_plot.proto](#clientbound_clientbound_plot-proto)
@@ -29,25 +29,29 @@
     - [S2CHandshakeResponse.Error](#-S2CHandshakeResponse-Error)
   
 - [common/common_code.proto](#common_common_code-proto)
-    - [ChestReference](#-ChestReference)
-    - [ChestReference.Argument](#-ChestReference-Argument)
-    - [ChestReference.Note](#-ChestReference-Note)
-    - [ChestReference.ReturnValue](#-ChestReference-ReturnValue)
-    - [ChestReference.ReturnValue.Simple](#-ChestReference-ReturnValue-Simple)
-    - [ChestReference.ReturnValue.Standard](#-ChestReference-ReturnValue-Standard)
+    - [ApiActionReference](#-ApiActionReference)
+    - [ApiActionReference.Argument](#-ApiActionReference-Argument)
+    - [ApiActionReference.Note](#-ApiActionReference-Note)
+    - [ApiActionReference.ReturnValue](#-ApiActionReference-ReturnValue)
+    - [ApiActionReference.ReturnValue.Simple](#-ApiActionReference-ReturnValue-Simple)
+    - [ApiActionReference.ReturnValue.Standard](#-ApiActionReference-ReturnValue-Standard)
+    - [ApiCodeTemplate](#-ApiCodeTemplate)
   
-    - [ChestReference.Value](#-ChestReference-Value)
+    - [ApiActionReference.Value](#-ApiActionReference-Value)
+    - [ApiLineStarterType](#-ApiLineStarterType)
   
 - [common/common_player.proto](#common_common_player-proto)
-    - [PlayerCurrency](#-PlayerCurrency)
-    - [PlayerCurrency.TicketBundle](#-PlayerCurrency-TicketBundle)
-    - [PlayerPermissions](#-PlayerPermissions)
+    - [ApiCurrencies](#-ApiCurrencies)
+    - [ApiCurrencies.TicketBundle](#-ApiCurrencies-TicketBundle)
+    - [ApiRanks](#-ApiRanks)
+  
+    - [ApiMode](#-ApiMode)
+    - [ApiRanks.Rank](#-ApiRanks-Rank)
   
 - [common/common_plot.proto](#common_common_plot-proto)
-    - [CodeLineStarter](#-CodeLineStarter)
-    - [Region](#-Region)
+    - [ApiLineStarter](#-ApiLineStarter)
   
-    - [PlotTag](#-PlotTag)
+    - [ApiPlotTag](#-ApiPlotTag)
   
 - [common/common_server.proto](#common_common_server-proto)
     - [ServerInfo](#-ServerInfo)
@@ -56,10 +60,18 @@
   
 - [common/data_type.proto](#common_data_type-proto)
     - [APILocation](#-APILocation)
-    - [Template](#-Template)
+    - [ApiRegion](#-ApiRegion)
   
-    - [LineStarterBlock](#-LineStarterBlock)
-    - [PlayerMode](#-PlayerMode)
+- [frame.proto](#frame-proto)
+    - [ClientboundEvent](#-ClientboundEvent)
+    - [ClientboundFrame](#-ClientboundFrame)
+    - [ClientboundResponse](#-ClientboundResponse)
+    - [S2CProtocolError](#-S2CProtocolError)
+    - [ServerboundCommand](#-ServerboundCommand)
+    - [ServerboundFrame](#-ServerboundFrame)
+    - [ServerboundRequest](#-ServerboundRequest)
+  
+    - [S2CProtocolError.Code](#-S2CProtocolError-Code)
   
 - [serverbound/serverbound_player.proto](#serverbound_serverbound_player-proto)
     - [C2SPlayerMode](#-C2SPlayerMode)
@@ -90,15 +102,15 @@
 
 
 
-<a name="-S2CChestReference"></a>
+<a name="-S2CActionReference"></a>
 
-### S2CChestReference
+### S2CActionReference
 Sent when the player opens a code chest.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| reference | [ChestReference](#ChestReference) |  |  |
+| reference | [ApiActionReference](#ApiActionReference) |  |  |
 
 
 
@@ -113,7 +125,7 @@ Sent when the player switches modes.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [PlayerMode](#PlayerMode) |  |  |
+| mode | [ApiMode](#ApiMode) |  |  |
 
 
 
@@ -183,13 +195,13 @@ Sent when the player joins a plot. The plot name is a serialized Minecraft compo
 | owner_name | [string](#string) |  |  |
 | owner_uuid | [string](#string) |  |  |
 | plot_size | [int32](#int32) |  |  |
-| build_region | [Region](#Region) |  |  |
-| code_region | [Region](#Region) |  |  |
+| build_region | [ApiRegion](#ApiRegion) |  |  |
+| code_region | [ApiRegion](#ApiRegion) |  |  |
 | spawn_pos | [APILocation](#APILocation) |  |  |
 | is_owner | [bool](#bool) |  |  |
 | is_developer | [bool](#bool) |  |  |
 | is_builder | [bool](#bool) |  |  |
-| tags | [PlotTag](#PlotTag) | repeated |  |
+| tags | [ApiPlotTag](#ApiPlotTag) | repeated |  |
 | handle | [string](#string) |  |  |
 | players | [S2CPlotInfo.PlotPlayer](#S2CPlotInfo-PlotPlayer) | repeated |  |
 
@@ -211,7 +223,7 @@ Represents a player in a plot.
 | is_owner | [bool](#bool) |  |  |
 | is_developer | [bool](#bool) |  |  |
 | is_builder | [bool](#bool) |  |  |
-| mode | [PlayerMode](#PlayerMode) |  |  |
+| mode | [ApiMode](#ApiMode) |  |  |
 
 
 
@@ -227,7 +239,7 @@ requires the player to have developer permissions on the plot.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| line_starter | [CodeLineStarter](#CodeLineStarter) |  |  |
+| line_starter | [ApiLineStarter](#ApiLineStarter) |  |  |
 | action | [S2CPlotLineStarterUpdate.Action](#S2CPlotLineStarterUpdate-Action) |  |  |
 
 
@@ -244,7 +256,7 @@ requires the player to have developer permissions on the plot.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| line_starter | [CodeLineStarter](#CodeLineStarter) | repeated |  |
+| line_starter | [ApiLineStarter](#ApiLineStarter) | repeated |  |
 
 
 
@@ -353,13 +365,13 @@ Contains connection metadata after a successful handshake.
 <a name="-S2CPlayerInfo"></a>
 
 ### S2CPlayerInfo
-Sent after the player joins the server with their currency and permission information.
+Sent after the player joins the server with their currency and rank information.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| currency | [PlayerCurrency](#PlayerCurrency) |  |  |
-| permissions | [PlayerPermissions](#PlayerPermissions) |  |  |
+| currency | [ApiCurrencies](#ApiCurrencies) |  |  |
+| ranks | [ApiRanks](#ApiRanks) |  |  |
 
 
 
@@ -432,9 +444,9 @@ Represents an active booster.
 
 
 
-<a name="-ChestReference"></a>
+<a name="-ApiActionReference"></a>
 
-### ChestReference
+### ApiActionReference
 Represents a reference to an action and its arguments,
 sent when the player opens a code chest and bundled in other messages.
 Display text is serialized as Minecraft components.
@@ -446,10 +458,10 @@ Display text is serialized as Minecraft components.
 | name | [string](#string) |  |  |
 | sign_name | [string](#string) |  |  |
 | description | [string](#string) | repeated |  |
-| additional_info | [ChestReference.Note](#ChestReference-Note) | repeated |  |
+| additional_info | [ApiActionReference.Note](#ApiActionReference-Note) | repeated |  |
 | tags | [int32](#int32) | optional |  |
-| arguments | [ChestReference.Argument](#ChestReference-Argument) | repeated |  |
-| return_values | [ChestReference.ReturnValue](#ChestReference-ReturnValue) | repeated |  |
+| arguments | [ApiActionReference.Argument](#ApiActionReference-Argument) | repeated |  |
+| return_values | [ApiActionReference.ReturnValue](#ApiActionReference-ReturnValue) | repeated |  |
 | cancellable | [bool](#bool) | optional |  |
 | cancelled_automatically | [bool](#bool) | optional |  |
 
@@ -458,28 +470,28 @@ Display text is serialized as Minecraft components.
 
 
 
-<a name="-ChestReference-Argument"></a>
+<a name="-ApiActionReference-Argument"></a>
 
-### ChestReference.Argument
+### ApiActionReference.Argument
 Represents an argument for the chest.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [ChestReference.Value](#ChestReference-Value) |  |  |
+| type | [ApiActionReference.Value](#ApiActionReference-Value) |  |  |
 | plural | [bool](#bool) |  |  |
 | optional | [bool](#bool) |  |  |
 | description | [string](#string) | repeated |  |
-| notes | [ChestReference.Note](#ChestReference-Note) | repeated |  |
+| notes | [ApiActionReference.Note](#ApiActionReference-Note) | repeated |  |
 
 
 
 
 
 
-<a name="-ChestReference-Note"></a>
+<a name="-ApiActionReference-Note"></a>
 
-### ChestReference.Note
+### ApiActionReference.Note
 Represents a note in the notes field of an action icon.
 
 
@@ -492,25 +504,25 @@ Represents a note in the notes field of an action icon.
 
 
 
-<a name="-ChestReference-ReturnValue"></a>
+<a name="-ApiActionReference-ReturnValue"></a>
 
-### ChestReference.ReturnValue
+### ApiActionReference.ReturnValue
 Represents a return value of an action.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| standard_value | [ChestReference.ReturnValue.Standard](#ChestReference-ReturnValue-Standard) |  |  |
-| simple_value | [ChestReference.ReturnValue.Simple](#ChestReference-ReturnValue-Simple) |  |  |
+| standard_value | [ApiActionReference.ReturnValue.Standard](#ApiActionReference-ReturnValue-Standard) |  |  |
+| simple_value | [ApiActionReference.ReturnValue.Simple](#ApiActionReference-ReturnValue-Simple) |  |  |
 
 
 
 
 
 
-<a name="-ChestReference-ReturnValue-Simple"></a>
+<a name="-ApiActionReference-ReturnValue-Simple"></a>
 
-### ChestReference.ReturnValue.Simple
+### ApiActionReference.ReturnValue.Simple
 A simple return value, which only contains a text field.
 
 
@@ -523,16 +535,31 @@ A simple return value, which only contains a text field.
 
 
 
-<a name="-ChestReference-ReturnValue-Standard"></a>
+<a name="-ApiActionReference-ReturnValue-Standard"></a>
 
-### ChestReference.ReturnValue.Standard
+### ApiActionReference.ReturnValue.Standard
 A standard return value, which contains the value and descriptions fields.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| value_type | [ChestReference.Value](#ChestReference-Value) |  |  |
+| value_type | [ApiActionReference.Value](#ApiActionReference-Value) |  |  |
 | descriptions | [string](#string) | repeated |  |
+
+
+
+
+
+
+<a name="-ApiCodeTemplate"></a>
+
+### ApiCodeTemplate
+Represents a code template.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| data | [string](#string) |  |  |
 
 
 
@@ -541,9 +568,9 @@ A standard return value, which contains the value and descriptions fields.
  
 
 
-<a name="-ChestReference-Value"></a>
+<a name="-ApiActionReference-Value"></a>
 
-### ChestReference.Value
+### ApiActionReference.Value
 Represents a value type.
 
 | Name | Number | Description |
@@ -571,6 +598,19 @@ Represents a value type.
 | NONE | 20 |  |
 
 
+
+<a name="-ApiLineStarterType"></a>
+
+### ApiLineStarterType
+Represents a line starter type.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| EVENT | 0 |  |
+| FUNCTION | 1 |  |
+| PROCESS | 2 |  |
+
+
  
 
  
@@ -586,9 +626,9 @@ Represents a value type.
 
 
 
-<a name="-PlayerCurrency"></a>
+<a name="-ApiCurrencies"></a>
 
-### PlayerCurrency
+### ApiCurrencies
 Represents the player&#39;s currency information.
 Ticket bundle names are serialized Minecraft components.
 
@@ -597,7 +637,7 @@ Ticket bundle names are serialized Minecraft components.
 | ----- | ---- | ----- | ----------- |
 | tokens | [int32](#int32) |  |  |
 | tickets | [int32](#int32) |  |  |
-| ticket_bundles | [PlayerCurrency.TicketBundle](#PlayerCurrency-TicketBundle) | repeated |  |
+| ticket_bundles | [ApiCurrencies.TicketBundle](#ApiCurrencies-TicketBundle) | repeated |  |
 | sparks | [int32](#int32) |  |  |
 
 
@@ -605,9 +645,9 @@ Ticket bundle names are serialized Minecraft components.
 
 
 
-<a name="-PlayerCurrency-TicketBundle"></a>
+<a name="-ApiCurrencies-TicketBundle"></a>
 
-### PlayerCurrency.TicketBundle
+### ApiCurrencies.TicketBundle
 Represents an unclaimed ticket bundle.
 
 
@@ -622,27 +662,65 @@ Represents an unclaimed ticket bundle.
 
 
 
-<a name="-PlayerPermissions"></a>
+<a name="-ApiRanks"></a>
 
-### PlayerPermissions
-Represents the player&#39;s permissions, admins will have all permissions set to their highest level.
+### ApiRanks
+Represents the player&#39;s ranks.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| donor | [int32](#int32) |  |  |
-| vip | [int32](#int32) |  |  |
-| qa | [int32](#int32) |  |  |
-| youtuber | [int32](#int32) |  |  |
-| support | [int32](#int32) |  |  |
-| moderation | [int32](#int32) |  |  |
-| admin | [int32](#int32) |  |  |
+| ranks | [ApiRanks.Rank](#ApiRanks-Rank) | repeated |  |
 
 
 
 
 
  
+
+
+<a name="-ApiMode"></a>
+
+### ApiMode
+Represents a player&#39;s mode.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| PLAY | 0 |  |
+| BUILD | 1 |  |
+| DEV | 2 |  |
+| CODE_SPECTATE | 3 |  |
+| VERIFY | 4 |  |
+| VANISH | 5 |  |
+| SPAWN | 6 |  |
+| UNKNOWN | 7 |  |
+
+
+
+<a name="-ApiRanks-Rank"></a>
+
+### ApiRanks.Rank
+
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| NOBLE | 0 |  |
+| EMPEROR | 1 |  |
+| MYTHIC | 2 |  |
+| OVERLORD | 3 |  |
+| VIP | 4 |  |
+| TESTER | 5 |  |
+| YOUTUBER | 6 |  |
+| JR_HELPER | 7 |  |
+| HELPER | 8 |  |
+| SR_HELPER | 9 |  |
+| JR_MOD | 10 |  |
+| MOD | 11 |  |
+| SR_MOD | 12 |  |
+| DEV | 13 |  |
+| ADMIN | 14 |  |
+| OWNER | 15 |  |
+
 
  
 
@@ -659,34 +737,18 @@ Represents the player&#39;s permissions, admins will have all permissions set to
 
 
 
-<a name="-CodeLineStarter"></a>
+<a name="-ApiLineStarter"></a>
 
-### CodeLineStarter
+### ApiLineStarter
 Represents a code line starter in the plot.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | location | [APILocation](#APILocation) |  |  |
-| type | [LineStarterBlock](#LineStarterBlock) |  |  |
+| type | [ApiLineStarterType](#ApiLineStarterType) |  |  |
 | line_length | [int32](#int32) |  |  |
-| chest | [ChestReference](#ChestReference) | optional |  |
-
-
-
-
-
-
-<a name="-Region"></a>
-
-### Region
-Represents a cuboid region in the world.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| min | [APILocation](#APILocation) |  |  |
-| max | [APILocation](#APILocation) |  |  |
+| chest | [ApiActionReference](#ApiActionReference) | optional |  |
 
 
 
@@ -695,9 +757,9 @@ Represents a cuboid region in the world.
  
 
 
-<a name="-PlotTag"></a>
+<a name="-ApiPlotTag"></a>
 
-### PlotTag
+### ApiPlotTag
 Represents a tag, also known as a category, a plot can have.
 
 | Name | Number | Description |
@@ -763,8 +825,8 @@ Represents a server type.
 | BETA | 1 |  |
 | DEV | 2 |  |
 | PUBLIC_TEST | 3 |  |
-| PUBLIC_EVENT | 4 |  |
-| LOCAL_DEV | 5 |  |
+| EVENT | 4 |  |
+| LOCAL | 5 |  |
 | PRIVATE | 6 |  |
 
 
@@ -802,16 +864,154 @@ Represents a location.
 
 
 
-<a name="-Template"></a>
+<a name="-ApiRegion"></a>
 
-### Template
-Represents a code template.
+### ApiRegion
+Represents a cuboid region in the world.
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| json | [string](#string) |  |  |
-| data | [string](#string) |  |  |
+| min | [APILocation](#APILocation) |  |  |
+| max | [APILocation](#APILocation) |  |  |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="frame-proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## frame.proto
+
+
+
+<a name="-ClientboundEvent"></a>
+
+### ClientboundEvent
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| player_info | [S2CPlayerInfo](#S2CPlayerInfo) |  |  |
+| server_booster | [S2CServerBooster](#S2CServerBooster) |  |  |
+| plot_info | [S2CPlotInfo](#S2CPlotInfo) |  |  |
+| plot_line_starters | [S2CPlotLineStarters](#S2CPlotLineStarters) |  |  |
+| plot_line_starter_update | [S2CPlotLineStarterUpdate](#S2CPlotLineStarterUpdate) |  |  |
+| plot_profiling | [S2CPlotProfiling](#S2CPlotProfiling) |  |  |
+| player_switch_mode | [S2CPlayerSwitchMode](#S2CPlayerSwitchMode) |  |  |
+| action_reference | [S2CActionReference](#S2CActionReference) |  |  |
+
+
+
+
+
+
+<a name="-ClientboundFrame"></a>
+
+### ClientboundFrame
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| response | [ClientboundResponse](#ClientboundResponse) |  |  |
+| event | [ClientboundEvent](#ClientboundEvent) |  |  |
+
+
+
+
+
+
+<a name="-ClientboundResponse"></a>
+
+### ClientboundResponse
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| request_id | [uint64](#uint64) |  |  |
+| handshake_response | [S2CHandshakeResponse](#S2CHandshakeResponse) |  |  |
+| code_operation_result | [S2CCodeOperationResult](#S2CCodeOperationResult) |  |  |
+| multi_code_operations_result | [S2CMultiCodeOperationsResult](#S2CMultiCodeOperationsResult) |  |  |
+| protocol_error | [S2CProtocolError](#S2CProtocolError) |  |  |
+
+
+
+
+
+
+<a name="-S2CProtocolError"></a>
+
+### S2CProtocolError
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| code | [S2CProtocolError.Code](#S2CProtocolError-Code) |  |  |
+
+
+
+
+
+
+<a name="-ServerboundCommand"></a>
+
+### ServerboundCommand
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| player_teleport | [C2SPlayerTeleport](#C2SPlayerTeleport) |  |  |
+| player_mode | [C2SPlayerMode](#C2SPlayerMode) |  |  |
+
+
+
+
+
+
+<a name="-ServerboundFrame"></a>
+
+### ServerboundFrame
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| request | [ServerboundRequest](#ServerboundRequest) |  |  |
+| command | [ServerboundCommand](#ServerboundCommand) |  |  |
+
+
+
+
+
+
+<a name="-ServerboundRequest"></a>
+
+### ServerboundRequest
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| request_id | [uint64](#uint64) |  |  |
+| handshake_request | [C2SHandshakeRequest](#C2SHandshakeRequest) |  |  |
+| code_operation | [C2SCodeOperation](#C2SCodeOperation) |  |  |
+| multi_code_operations | [C2SMultiCodeOperations](#C2SMultiCodeOperations) |  |  |
 
 
 
@@ -820,33 +1020,16 @@ Represents a code template.
  
 
 
-<a name="-LineStarterBlock"></a>
+<a name="-S2CProtocolError-Code"></a>
 
-### LineStarterBlock
-Represents a line starter type.
+### S2CProtocolError.Code
+
 
 | Name | Number | Description |
 | ---- | ------ | ----------- |
-| EVENT | 0 |  |
-| FUNCTION | 2 |  |
-| PROCESS | 3 |  |
-
-
-
-<a name="-PlayerMode"></a>
-
-### PlayerMode
-Represents a player&#39;s mode.
-
-| Name | Number | Description |
-| ---- | ------ | ----------- |
-| PLAY | 0 |  |
-| BUILD | 1 |  |
-| DEV | 2 |  |
-| CODE_STALK | 3 |  |
-| VERIFY | 4 |  |
-| VANISH | 5 |  |
-| IDLE | 6 |  |
+| UNKNOWN | 0 |  |
+| UNSUPPORTED_REQUEST | 1 |  |
+| INVALID_REQUEST | 2 |  |
 
 
  
@@ -873,7 +1056,7 @@ the player must have the permission to do so.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [PlayerMode](#PlayerMode) |  |  |
+| mode | [ApiMode](#ApiMode) |  |  |
 
 
 
@@ -960,7 +1143,7 @@ and that the code block exists.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterBlock](#LineStarterBlock) |  |  |
+| type | [ApiLineStarterType](#ApiLineStarterType) |  |  |
 | action | [string](#string) |  |  |
 
 
@@ -995,7 +1178,7 @@ and that the code block exists.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterBlock](#LineStarterBlock) |  |  |
+| type | [ApiLineStarterType](#ApiLineStarterType) |  |  |
 | action | [string](#string) |  |  |
 
 
@@ -1034,7 +1217,7 @@ and that the template will not override any blocks nor exit the plot bounds.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | location | [APILocation](#APILocation) |  |  |
-| template | [Template](#Template) |  |  |
+| template | [ApiCodeTemplate](#ApiCodeTemplate) |  |  |
 
 
 
@@ -1052,9 +1235,9 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| type | [LineStarterBlock](#LineStarterBlock) |  |  |
+| type | [ApiLineStarterType](#ApiLineStarterType) |  |  |
 | action | [string](#string) |  |  |
-| template | [Template](#Template) |  |  |
+| template | [ApiCodeTemplate](#ApiCodeTemplate) |  |  |
 
 
 
@@ -1073,7 +1256,7 @@ and that the template will not override any blocks nor exit the plot bounds (exc
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | location | [APILocation](#APILocation) |  |  |
-| template | [Template](#Template) |  |  |
+| template | [ApiCodeTemplate](#ApiCodeTemplate) |  |  |
 
 
 
